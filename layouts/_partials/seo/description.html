@@ -1,0 +1,24 @@
+{{- /*
+  The one-or-two-sentence summary of a page that search engines and link
+  previews show. Used by the <meta name="description"> tag, Open Graph and
+  JSON-LD, so all three always agree.
+
+  In order of preference:
+    1. "description" in the page's front matter, if you want to write one by hand
+    2. products: "<title> (<model number>): <tagline>. <start of description>"
+    3. any other page with text: the start of its text
+    4. the site-wide description in hugo.toml
+*/ -}}
+{{- $text := "" -}}
+{{- $plain := .Plain | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- with .Description -}}
+  {{- $text = . -}}
+{{- else with .Params.tagline -}}
+  {{- $text = printf "%s (%s): %s." $.Title $.Params.model_number . -}}
+  {{- with $plain }}{{ $text = printf "%s %s" $text . }}{{ end -}}
+{{- else with $plain -}}
+  {{- $text = . -}}
+{{- else -}}
+  {{- $text = site.Params.description -}}
+{{- end -}}
+{{- return (truncate 160 $text) -}}

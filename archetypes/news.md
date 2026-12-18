@@ -7,6 +7,9 @@
 # ---------------------------------------------------------------------------
 
 title: "{{ replace (replaceRE `^\d{4}-\d{2}-\d{2}-` "" .File.ContentBaseName) "-" " " | title }}"
+# Optional: the summary shown in search results and link previews (under 160
+# characters). Without it, the start of the post is used.
+# description: ""
 # Posts are listed newest first by this date.
 date: {{ .Date }}
 images: []

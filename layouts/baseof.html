@@ -9,12 +9,15 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
-    <meta name="description" content="{{ with .Params.tagline }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+    <meta name="description" content="{{ partial "seo/description.html" . }}">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="icon" href="{{ "favicon.ico" | relURL }}">
     <link href="https://fonts.googleapis.com/css?family=Inconsolata" rel="stylesheet">
     <link rel="stylesheet" href="{{ "css/vendor/bootstrap-4.0.0-alpha.2-ime.min.css" | relURL }}">
     <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+    {{- /* Link previews and search-engine data: see layouts/_partials/seo/. */}}
+    {{- partial "seo/opengraph.html" . }}
+    {{- partial "seo/json-ld.html" . }}
   </head>
   <body>
     {{ partial "navbar.html" . }}

@@ -24,6 +24,7 @@ the files and publish again.
 - [Adding or editing a product](#adding-or-editing-a-product)
 - [Adding a news post](#adding-a-news-post)
 - [Editing About, Contact, Dealers and the menu](#editing-about-contact-dealers-and-the-menu)
+- [Search engines and link previews](#search-engines-and-link-previews)
 - [Changing the look](#changing-the-look)
 - [Publishing](#publishing)
 - [Troubleshooting](#troubleshooting)
@@ -60,7 +61,7 @@ Run these from the top folder of the repository. `make` on its own lists them.
 | `make new-product NAME="Hertz Donut Mark IV"` | Create a folder and starter file for a new product. |
 | `make new-post TITLE="Firmware 2.0 released"` | Create a folder and starter file for a news post dated today. |
 | `make build` | Build the finished site into `public/`. This is what gets published. |
-| `make check` | Build, then check every page for broken links and missing images. Run before publishing. |
+| `make check` | Build, then check every page for broken links, missing images and missing search/link-preview tags. Run before publishing. |
 | `make clean` | Delete `public/` and Hugo's cache. |
 | `make setup` | Check that Hugo is installed and new enough. |
 
@@ -92,7 +93,7 @@ static/                  ← files copied to the site exactly as they are
 layouts/                 ← HTML templates that decide how pages look (see comments in each file)
 archetypes/              ← starter files used by make new-product / make new-post
 hugo.toml                ← site settings: address, title, navigation menu
-scripts/                 ← link checker, and the one-time export from the old database
+scripts/                 ← link and search-tag checkers, and the one-time export from the old database
 archive/                 ← old data kept for reference; NOT published (see docs/MIGRATION.md)
 docs/                    ← hosting and migration notes
 .github/workflows/       ← the automatic publishing to GitHub Pages
@@ -216,6 +217,52 @@ use `[download](/products/kermit-mark-iii/kermitmk3fw15.zip)`.
 - **Number of Featured Products** on the homepage: `featuredProducts` in
   `hugo.toml`. A different random set is shown on each visit.
 
+## Search engines and link previews
+
+Every page gets these automatically; there is nothing to do when you add a
+product or post:
+
+- **A description** (`<meta name="description">`), shown under the page's
+  title in search results.
+- **Open Graph tags**, which make a link pasted into Facebook, Slack,
+  iMessage, Discord, X, etc. show a title, description and picture.
+- **JSON-LD structured data**, which tells search engines what the page is:
+  the company, each product (name, model number, pictures), each news post
+  (headline, date), and the breadcrumb trail.
+- **A canonical address**, so search engines treat the old addresses
+  (`/products/8/`) and the new ones as the same page.
+
+The site also gets a **sitemap** (`/sitemap.xml`, every page with the date
+it last changed) and a `robots.txt` that points search engines to it. Both
+are built automatically; `robots.txt` comes from `layouts/robots.txt`. Once
+the domain is switched over, submitting
+`https://www.industrialmusicelectronics.com/sitemap.xml` in
+[Google Search Console](https://search.google.com/search-console) (and Bing
+Webmaster Tools, if you like) gets new pages indexed faster and shows how the
+site is doing in search.
+
+Where each piece comes from:
+
+| | Where it comes from |
+| --- | --- |
+| Description | `description:` in the front matter if present; for a product, its title, model number, `tagline` and the start of its text; otherwise the start of the page's text; otherwise `description` in `hugo.toml`. Cut off at 160 characters. |
+| Picture | The first of the page's `images`; or `image:` (Contact); otherwise `socialImage` in `hugo.toml`. Pictures bigger than 1200 pixels are shrunk for previews. |
+| Company facts | `[params.organization]` in `hugo.toml` (former name, founding year). |
+| Page type | Worked out automatically; `schema_type:` in the front matter overrides it (About uses `AboutPage`, Contact `ContactPage`). |
+
+To write a description by hand, add a line to any page's front matter:
+
+```yaml
+description: "One or two sentences, under 160 characters."
+```
+
+`make check` (and the publishing workflow) fails if a page is missing any of
+these, or is missing from the sitemap. To see what a page will look like when shared, paste its published
+address into <https://www.opengraph.xyz/>; to check the structured data, use
+<https://validator.schema.org/> or Google's
+<https://search.google.com/test/rich-results>. The templates are in
+`layouts/_partials/seo/`.
+
 ## Changing the look
 
 - Colors, spacing and fonts: `static/css/site.css`. The main colors are named
@@ -228,6 +275,7 @@ use `[download](/products/kermit-mark-iii/kermitmk3fw15.zip)`.
   - `page.html`: About, Contact, Dealers
   - `404.html`: the "not found" page
   - `_partials/`: pieces used on several pages (menu, footer, product tile, news card, slideshow)
+  - `_partials/seo/`: search-engine and link-preview tags (see below)
 
   The templates use Hugo's template language; see
   <https://gohugo.io/templates/introduction/>.
@@ -241,7 +289,7 @@ the same as the old site), which is where class names like `col-md-6` and
 
 **Pushing to the `main` branch on GitHub publishes the site.** A GitHub
 Actions workflow (`.github/workflows/github-pages.yml`) builds it, checks
-for broken links, and publishes it to GitHub Pages, usually within a couple
+for broken links and missing search tags, and publishes it to GitHub Pages, usually within a couple
 of minutes. You can follow each run in the repository's **Actions** tab. If
 a run fails (for example, because of a missing file), the live site stays as
 it was. Open the failed run to see the error.

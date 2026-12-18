@@ -9,12 +9,23 @@ locale = "en-us"
 timeZone = "America/Los_Angeles"
 
 # Not used by this site; turned off so Hugo doesn't generate empty pages.
-disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+disableKinds = ["taxonomy", "term", "rss"]
+
+# Build robots.txt from layouts/robots.txt, so it can give the sitemap's full
+# address. The sitemap (sitemap.xml, listing every page) is built automatically.
+enableRobotsTXT = true
 
 [params]
   description = "Industrial Music Electronics: modular synthesizer instruments, firmware and manuals."
   # How many random products to show under "Featured Products" on the homepage.
   featuredProducts = 5
+  # Picture used when a page without its own image is shared (file in static/).
+  socialImage = "images/orange_system.jpg"
+
+  # Facts about the company for search engines (JSON-LD on every page).
+  [params.organization]
+    alternateName = "The Harvestman"
+    foundingDate = "2007"
 
 # The navigation bar. Add, remove or reorder items here; lower weight = further left.
 [menus]

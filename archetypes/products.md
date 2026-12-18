@@ -11,6 +11,9 @@ title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 model_number: "IME0000"
 # One line shown under the product's picture on the Products page.
 tagline: "Short description"
+# Optional: the summary shown in search results and link previews (under 160
+# characters). Without it, one is made from the title, tagline and text.
+# description: ""
 # Products are listed newest first by this date.
 date: {{ .Date }}
 

@@ -1,5 +1,7 @@
 ---
 title: "Dealers"
+# Shown in search results and link previews.
+description: "Shops around the world that sell Industrial Music Electronics modules."
 ---
 
 <!-- Each "#####" line is a region heading; each "- [Name](address)" line is a dealer. -->

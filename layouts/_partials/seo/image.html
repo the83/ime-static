@@ -1,0 +1,26 @@
+{{- /*
+  The picture used when a page is shared (Open Graph) and in its JSON-LD.
+  Returns a dict with url, width, height and alt.
+
+    - products and news posts: their first image (shrunk to fit 1200x1200
+      if bigger, which is what social networks display anyway)
+    - pages with "image" in their front matter (e.g. Contact): that image
+    - everything else: params.socialImage in hugo.toml
+*/ -}}
+{{- $res := false -}}
+{{- with .Params.images -}}
+  {{- $res = $.Resources.Get (index . 0) -}}
+{{- end -}}
+{{- $img := dict -}}
+{{- if $res -}}
+  {{- if or (gt $res.Width 1200) (gt $res.Height 1200) -}}
+    {{- $res = $res.Fit "1200x1200" -}}
+  {{- end -}}
+  {{- $img = dict "url" $res.Permalink "width" $res.Width "height" $res.Height -}}
+{{- else -}}
+  {{- /* Files in static/ aren't processed by Hugo, so read their size directly. */ -}}
+  {{- $path := .Params.image | default site.Params.socialImage -}}
+  {{- $config := images.Config (path.Join "static" $path) -}}
+  {{- $img = dict "url" ($path | absURL) "width" $config.Width "height" $config.Height -}}
+{{- end -}}
+{{- return (merge $img (dict "alt" (cond .IsHome site.Title .Title))) -}}

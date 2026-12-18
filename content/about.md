@@ -1,5 +1,6 @@
 ---
 title: "About"
+schema_type: AboutPage
 ---
 
 IME was founded in 2007 by Scott Jaeger (b. 1981, Redmond, WA, USA) and is the exclusive outlet for his music instrument design work. The IRON CURTAIN ELECTRONICS series is created in collaboration with Vladimir Kuzmin (b. 1953, Vladivostok, RSFSR), and consists of modular releases of his work on the famous Polivoks synthesizer and more.

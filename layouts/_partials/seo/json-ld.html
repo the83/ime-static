@@ -1,0 +1,130 @@
+{{- /*
+  Structured data (JSON-LD) that tells search engines what each page is about:
+  who makes the products, what each product is, when news was posted, and
+  where the page sits in the site. Reference: https://schema.org/ and
+  https://developers.google.com/search/docs/appearance/structured-data
+
+  Every page describes the Organization, the WebSite and the page itself
+  (with its breadcrumb trail). On top of that:
+    - product pages describe a Product
+    - news posts describe a BlogPosting
+    - the Products and News pages list what they contain (ItemList)
+
+  Test a page by pasting its address into https://validator.schema.org/ or
+  https://search.google.com/test/rich-results
+*/ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $pageID := printf "%s#webpage" .Permalink -}}
+{{- $dateFormat := "2006-01-02T15:04:05Z07:00" -}}
+{{- $description := partial "seo/description.html" . -}}
+{{- $image := partial "seo/image.html" . -}}
+
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" site.Title
+  "url" $home
+  "description" site.Params.description
+-}}
+{{- with site.Params.organization.alternateName }}{{ $org = merge $org (dict "alternateName" .) }}{{ end -}}
+{{- with site.Params.organization.foundingDate }}{{ $org = merge $org (dict "foundingDate" .) }}{{ end -}}
+
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $siteID
+  "url" $home
+  "name" site.Title
+  "description" site.Params.description
+  "inLanguage" site.Language.Locale
+  "publisher" (dict "@id" $orgID)
+-}}
+
+{{- /* What kind of page this is. Front matter "schema_type" overrides it (e.g. AboutPage). */ -}}
+{{- $pageType := cond .IsSection "CollectionPage" "WebPage" -}}
+{{- with .Params.schema_type }}{{ $pageType = . }}{{ end -}}
+{{- $webpage := dict
+  "@type" $pageType
+  "@id" $pageID
+  "url" .Permalink
+  "name" (cond .IsHome site.Title .Title)
+  "description" $description
+  "inLanguage" site.Language.Locale
+  "isPartOf" (dict "@id" $siteID)
+  "primaryImageOfPage" (dict "@type" "ImageObject" "url" $image.url "width" $image.width "height" $image.height)
+-}}
+{{- if .IsHome }}{{ $webpage = merge $webpage (dict "about" (dict "@id" $orgID)) }}{{ end -}}
+
+{{- $graph := slice $org $website -}}
+
+{{- /* Breadcrumbs, matching the trail shown on the page (layouts/_partials/breadcrumbs.html). */ -}}
+{{- if and (not .IsHome) (ne .Kind "404") -}}
+  {{- $crumbs := slice (dict "name" "Home" "item" $home) -}}
+  {{- if and .IsPage .Parent (not .Parent.IsHome) -}}
+    {{- $crumbs = $crumbs | append (dict "name" .Parent.Title "item" .Parent.Permalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "item" .Permalink) -}}
+  {{- $items := slice -}}
+  {{- range $i, $c := $crumbs -}}
+    {{- $items = $items | append (merge $c (dict "@type" "ListItem" "position" (add $i 1))) -}}
+  {{- end -}}
+  {{- $breadcrumbID := printf "%s#breadcrumb" .Permalink -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" $breadcrumbID "itemListElement" $items) -}}
+  {{- $webpage = merge $webpage (dict "breadcrumb" (dict "@id" $breadcrumbID)) -}}
+{{- end -}}
+
+{{- /* All of a product's or post's pictures, full size. */ -}}
+{{- $images := slice -}}
+{{- range .Params.images -}}
+  {{- with $.Resources.Get . }}{{ $images = $images | append .Permalink }}{{ end -}}
+{{- end -}}
+{{- if not $images }}{{ $images = slice $image.url }}{{ end -}}
+
+{{- if and .IsPage (eq .Section "products") -}}
+  {{- $productID := printf "%s#product" .Permalink -}}
+  {{- $product := dict
+    "@type" "Product"
+    "@id" $productID
+    "name" .Title
+    "description" $description
+    "url" .Permalink
+    "image" $images
+    "brand" (dict "@id" $orgID)
+    "manufacturer" (dict "@id" $orgID)
+    "mainEntityOfPage" (dict "@id" $pageID)
+  -}}
+  {{- with .Params.model_number }}{{ $product = merge $product (dict "model" . "mpn" .) }}{{ end -}}
+  {{- with .Params.tagline }}{{ $product = merge $product (dict "slogan" .) }}{{ end -}}
+  {{- $graph = $graph | append $product -}}
+  {{- $webpage = merge $webpage (dict "mainEntity" (dict "@id" $productID)) -}}
+
+{{- else if and .IsPage (eq .Section "news") -}}
+  {{- $articleID := printf "%s#article" .Permalink -}}
+  {{- $graph = $graph | append (dict
+    "@type" "BlogPosting"
+    "@id" $articleID
+    "headline" (truncate 110 .Title)
+    "description" $description
+    "url" .Permalink
+    "image" $images
+    "datePublished" (.Date.Format $dateFormat)
+    "dateModified" (.Lastmod.Format $dateFormat)
+    "author" (dict "@id" $orgID)
+    "publisher" (dict "@id" $orgID)
+    "inLanguage" site.Language.Locale
+    "mainEntityOfPage" (dict "@id" $pageID)
+  ) -}}
+  {{- $webpage = merge $webpage (dict "mainEntity" (dict "@id" $articleID)) -}}
+
+{{- else if .IsSection -}}
+  {{- /* Same order as the page shows them: newest first. */ -}}
+  {{- $items := slice -}}
+  {{- range $i, $p := .Pages.ByDate.Reverse -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $p.Permalink "name" $p.Title) -}}
+  {{- end -}}
+  {{- $webpage = merge $webpage (dict "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len $items) "itemListElement" $items)) -}}
+{{- end -}}
+
+{{- $graph = $graph | append $webpage -}}
+    <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

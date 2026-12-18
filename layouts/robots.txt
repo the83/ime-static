@@ -1,0 +1,6 @@
+# Tells search engines they may crawl everything, and where the list of pages is.
+# Built from layouts/robots.txt; the address follows baseURL in hugo.toml.
+User-agent: *
+Disallow:
+
+Sitemap: {{ "sitemap.xml" | absURL }}

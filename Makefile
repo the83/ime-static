@@ -38,8 +38,9 @@ build: setup ## Build the finished site into public/ (this folder is what gets p
 	@echo
 	@echo "Built into public/. To publish it, see docs/HOSTING.md."
 
-check: build ## Build, then check every page for broken internal links and images
+check: build ## Build, then check every page for broken links and missing search/preview tags
 	python3 scripts/check_links.py public
+	python3 scripts/check_seo.py public
 
 clean: ## Delete build output (public/ and Hugo's cache)
 	rm -rf public resources/_gen .hugo_build.lock

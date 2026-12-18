@@ -70,6 +70,11 @@ Switching the domain over (coordinate with IME, who control the DNS):
 5. Optional: to make `industrialmusicelectronics.com` (without `www`) work,
    add the four GitHub Pages `A` records for the bare domain in DreamHost (listed at
    <https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site>).
+6. Optional but recommended: add the site to
+   [Google Search Console](https://search.google.com/search-console) and submit
+   `https://www.industrialmusicelectronics.com/sitemap.xml`, so Google picks up
+   the new addresses quickly. Until the domain switch, `robots.txt` isn't at
+   the root of a domain, so search engines won't find the sitemap on their own.
 
 To stop publishing to GitHub Pages (for example, if moving to another host),
 delete `.github/workflows/github-pages.yml` and turn Pages off in
