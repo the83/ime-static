@@ -8,5 +8,5 @@ aliases:
 ---
 <div class="legacy-html">
 This firmware update is recommended for all users. It fixes a bug that causes track mutes on CV outputs to not work depending on the state of the slide programming.<br><br />
-<a href="http://www.industrialmusicelectronics.com/products/18"> Get it here </a>
+<a href="{{< relref "/products/stillson-hammer-mkii" >}}"> Get it here </a>
 </div>

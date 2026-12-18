@@ -197,9 +197,23 @@ publishing (a long video, say), host it elsewhere and link to it.
 4. Check it with `make serve`. Posts appear newest first on both the homepage
    and the News page.
 
-To link from a post to a product, use the product's address:
-`[Kermit Mark III](/products/kermit-mark-iii/)`. To link to a firmware file,
-use `[download](/products/kermit-mark-iii/kermitmk3fw15.zip)`.
+To link from a post to a product, give the product's folder name to
+`relref`:
+
+```markdown
+[Kermit Mark III]({{< relref "/products/kermit-mark-iii" >}})
+```
+
+In a post written in HTML, it goes inside `href`:
+`<a href="{{< relref "/products/kermit-mark-iii" >}}">Kermit Mark III</a>`.
+`relref` produces the right address wherever the site is published, and the
+build stops with an error if the product doesn't exist (for example, after a
+folder is renamed). Don't paste full `http://www.industrialmusicelectronics.com/...`
+addresses: `make check` rejects them, because they skip these checks and the
+old site used different, numbered addresses.
+
+To link to a firmware file or manual, link to the product page instead; the
+downloads are in its Firmware and Manual tabs.
 
 ## Editing About, Contact, Dealers and the menu
 

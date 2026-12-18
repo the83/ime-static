@@ -7,5 +7,5 @@ aliases:
   - /news/sfafafs/
 ---
 <div class="legacy-html">
-A small bugfix firmware for the new Hertz Donut is now available, featuring the highly-demanded encoder update. <a href = "http://www.industrialmusicelectronics.com/products/22"> Get it here.</a>
+A small bugfix firmware for the new Hertz Donut is now available, featuring the highly-demanded encoder update. <a href="{{< relref "/products/hertz-donut-mark-iii" >}}"> Get it here.</a>
 </div>

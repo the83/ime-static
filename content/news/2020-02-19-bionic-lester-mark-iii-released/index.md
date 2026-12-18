@@ -8,5 +8,5 @@ aliases:
 ---
 <div class="legacy-html">
 The Bionic Lester Mark III, a dual digital filter with morphing mode, overdrive, comb filter, and presets, has been released.<br />
-<a href="http://www.industrialmusicelectronics.com/products/23"> Module information</a>
+<a href="{{< relref "/products/bionic-lester-mark-iii" >}}"> Module information</a>
 </div>

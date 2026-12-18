@@ -7,5 +7,5 @@ aliases:
   - /news/23441214/
 ---
 <div class="legacy-html">
-Kermit has a few small bug fixes addressed in <a href="http://www.industrialmusicelectronics.com/products/24/">this new firmware</a>.
+Kermit has a few small bug fixes addressed in <a href="{{< relref "/products/kermit-mark-iii" >}}">this new firmware</a>.
 </div>

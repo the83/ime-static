@@ -7,5 +7,5 @@ aliases:
   - /news/25524/
 ---
 <div class="legacy-html">
-This firmware adds internal CV routing and CV delay features. No bug fixes, just fun features here. <a href="http://www.industrialmusicelectronics.com/products/20">Go get it!</a>
+This firmware adds internal CV routing and CV delay features. No bug fixes, just fun features here. <a href="{{< relref "/products/argos-bleak" >}}">Go get it!</a>
 </div>

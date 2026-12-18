@@ -8,5 +8,5 @@ aliases:
 ---
 <div class="legacy-html">
 Stillson Hammer mk2 firmware has been updated to 2.01. This update fixes two minor bugs. There will be another update in the future, but I'm thinking of a fun feature or two to add before finishing that work. Stillson Hammer is about to be restocked at several dealers. This batch includes this latest firmware.<br />
-<a href = "http://www.industrialmusicelectronics.com/products/18">Get the firmware here. </a>
+<a href="{{< relref "/products/stillson-hammer-mkii" >}}">Get the firmware here. </a>
 </div>

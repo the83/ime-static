@@ -5,6 +5,11 @@ Reads every .html file in public/ (run `make build` first), finds every
 href="..." and src="..." that points inside the site, and checks that the
 file it points at exists in public/. Links to other websites are not checked.
 
+It also fails on any <a href> that spells out the site's own domain
+(http://www.industrialmusicelectronics.com/...). Those usually came from the
+old site, used its numbered addresses (/products/18), and bypass this check.
+Link to pages with {{< relref "/products/argos-bleak" >}} instead (see README).
+
 Exits with status 1 and lists the problems if anything is broken.
 
 Usage:  python3 scripts/check_links.py [public-dir] [--base-path /sub-folder]
@@ -23,6 +28,13 @@ from pathlib import Path
 # Matches href=/src= values with double, single or no quotes (minified HTML
 # leaves quotes off).
 ATTR = re.compile(r"""\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.IGNORECASE)
+
+# <a> tags only: the <link rel="canonical"> and Open Graph tags are meant to
+# carry the full address.
+ANCHOR_HREF = re.compile(r"""<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.IGNORECASE)
+
+# The site's own domain. Other subdomains (store.) are separate sites.
+OWN_HOSTS = {"industrialmusicelectronics.com", "www.industrialmusicelectronics.com"}
 
 
 def target_exists(public, url):
@@ -48,7 +60,12 @@ def main():
     for page in pages:
         rel_dir = str(page.parent.relative_to(public)).strip(".")
         base = site_base + "/" + (rel_dir + "/" if rel_dir else "")
-        for groups in ATTR.findall(page.read_text(errors="replace")):
+        text = page.read_text(errors="replace")
+        for groups in ANCHOR_HREF.findall(text):
+            url = next((g for g in groups if g), "")
+            if (urllib.parse.urlsplit(url).hostname or "").lower() in OWN_HOSTS:
+                broken.append(f"{page.relative_to(public)}: {url} (full address of this site; use relref)")
+        for groups in ATTR.findall(text):
             url = next((g for g in groups if g), "")
             parts = urllib.parse.urlsplit(url)
             if parts.scheme or url.startswith(("//", "#", "mailto:", "tel:", "data:")):

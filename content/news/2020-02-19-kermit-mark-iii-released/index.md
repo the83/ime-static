@@ -8,5 +8,5 @@ aliases:
 ---
 <div class="legacy-html">
 The Kermit Mark III, a 4-channel tempo-syncing modulator with many generation modes and preset management, has been released.<br />
-<a href="http://www.industrialmusicelectronics.com/products/24">Module Information</a>
+<a href="{{< relref "/products/kermit-mark-iii" >}}">Module Information</a>
 </div>

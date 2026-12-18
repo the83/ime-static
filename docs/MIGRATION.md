@@ -72,6 +72,11 @@ These redirects are listed under `aliases:` in each `index.md`.
 - Each page's browser tab title now includes the page name (e.g. "Kermit Mark
   III | Industrial Music Electronics").
 - The footer year is the year the site was last built.
+- 17 links in news posts pointed at the old site's numbered product
+  addresses (`http://www.industrialmusicelectronics.com/products/18`). They
+  now point at the product pages here, using `relref`. One of them (in the
+  July 2020 Hertz Donut / Piston Honda post) was missing a quote mark, which
+  was also fixed.
 - The admin login, edit and new pages are gone: the site is edited through the
   files in this repository instead.
 

@@ -8,5 +8,5 @@ aliases:
 ---
 <div class="legacy-html">
 メニューを日本語化したPiston Hondaの特別新ファームが完成しました。<br />
-<a href="http://www.industrialmusicelectronics.com/products/21">Download</a>
+<a href="{{< relref "/products/piston-honda-mark-iii" >}}">Download</a>
 </div>

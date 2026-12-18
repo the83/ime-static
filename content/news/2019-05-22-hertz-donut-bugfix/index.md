@@ -7,5 +7,5 @@ aliases:
   - /news/24325/
 ---
 <div class="legacy-html">
-The Hertz Donut firmware has been updated again, fixing a bug on the modulation operator's upper frequency limit. Please install again. <p><a href="http://www.industrialmusicelectronics.com/products/22"> HERE</a>
+The Hertz Donut firmware has been updated again, fixing a bug on the modulation operator's upper frequency limit. Please install again. <p><a href="{{< relref "/products/hertz-donut-mark-iii" >}}"> HERE</a>
 </div>

@@ -9,5 +9,5 @@ aliases:
 <div class="legacy-html">
 Changing the clock division of track 1 would sometimes cause the timing of other tracks to be affected. Fixed.<br />
 Gate lengths are now properly scaled to the correct length on clock divided tracks.<br />
-<a href="http://www.industrialmusicelectronics.com/products/18"> download</a>
+<a href="{{< relref "/products/stillson-hammer-mkii" >}}"> download</a>
 </div>

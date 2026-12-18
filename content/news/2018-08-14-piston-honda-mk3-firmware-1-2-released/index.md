@@ -11,5 +11,5 @@ Bug fixes:<br><br />
 A test condition escaped the test mode enclosure and sometimes led to ADC slowdown at startup. It has been eliminated.<br><br />
 New feature: Startup preset mode changed.<br><br />
 Under the "Startup" item in the global options menu, you may now select "Preset off", "Preset x", or "Morph x" where x is the preset number of 1-8. When the system is restarted, the module will boot into the specified mode with the preset number selected. Note that if your Preset Knob Mode is set to offset and the physical position of the preset attenuator knob is not zero  (or if voltage is present on the Preset CV input), this will affect the selected preset number.<br />
-<a href="http://www.industrialmusicelectronics.com/products/21">Get it here.</a>
+<a href="{{< relref "/products/piston-honda-mark-iii" >}}">Get it here.</a>
 </div>
