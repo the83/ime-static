@@ -1,0 +1,288 @@
+/*
+ * Industrial Music Electronics site styles.
+ *
+ * Loaded after the Bootstrap stylesheet in css/vendor/, so anything here
+ * overrides Bootstrap. Converted from the old Ember app's app.scss.
+ *
+ * To change a color everywhere, edit the variables below.
+ */
+
+:root {
+  --ime-orange: #FF7400;          /* links, site name */
+  --ime-amber: #FFAA00;           /* headings */
+  --ime-amber-dark: #B97B00;      /* post subtitles */
+  --ime-panel: #222;              /* background of page content */
+  --ime-page: black;              /* background outside the content */
+  --ime-navbar: #CDC9C9;          /* top navigation bar */
+  --ime-gray-dark: #373a3c;
+  --ime-gray: #55595c;
+  --ime-gray-light: #818a91;
+  --ime-gray-lighter: #eceeef;    /* body text */
+}
+
+body {
+  background-color: var(--ime-page);
+  color: var(--ime-gray-lighter);
+}
+
+.navbar, .breadcrumb, .site-footer {
+  font-family: "Helvetica";
+}
+
+h1, h2, h3 {
+  text-transform: uppercase;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Helvetica";
+  color: var(--ime-amber);
+}
+
+/* ---- Navigation ------------------------------------------------------- */
+
+.top-nav {
+  background-color: var(--ime-navbar) !important;
+}
+
+.navbar {
+  padding: 0.5rem 0rem;
+}
+
+.navbar .navbar-brand {
+  font-weight: bold;
+  color: var(--ime-orange);
+  text-transform: uppercase;
+}
+
+.nav {
+  text-transform: uppercase;
+}
+
+.nav-link {
+  color: var(--ime-gray) !important;
+}
+
+.nav-link:hover {
+  color: var(--ime-gray-dark) !important;
+}
+
+/* ---- Page layout ------------------------------------------------------ */
+
+.container {
+  background-color: var(--ime-panel);
+  padding-bottom: 5px;
+}
+
+.breadcrumb {
+  background-color: var(--ime-gray-dark);
+  border-radius: 0px;
+  margin-left: -15px;
+  margin-right: -15px;
+  text-transform: lowercase;
+}
+
+.site-footer {
+  padding: 1.2em;
+  background-color: var(--ime-gray-dark);
+  color: var(--ime-gray-light);
+  text-align: center;
+}
+
+.not-found {
+  text-align: center;
+}
+
+.static-page h5 {
+  border-bottom: 1px solid var(--ime-gray);
+  padding-bottom: 2px;
+  text-transform: uppercase;
+}
+
+.contact-section {
+  margin-bottom: 2em;
+}
+
+/* Space before each heading on text pages (e.g. Sales / Support on Contact). */
+.static-page p + h5 {
+  margin-top: 2rem;
+}
+
+/* Blocks of page text (product descriptions, specs, news posts). */
+.text-block, .post-content {
+  margin-bottom: 1rem;
+}
+
+/* ---- Products --------------------------------------------------------- */
+
+.product-header {
+  margin-bottom: 0.5em;
+}
+
+.product-header h3 {
+  font-weight: bold;
+}
+
+.product-card {
+  border: none;
+  height: 100%;
+  width: 100%;
+  font-size: 1em;
+  text-align: center;
+  margin-bottom: 2em;
+  padding: 0.5em;
+  background-color: var(--ime-panel);
+  display: inline-block;
+}
+
+.product-card .card-image {
+  overflow: hidden;
+}
+
+.product-card .card-block {
+  height: 100%;
+}
+
+.product-card .card-text {
+  min-height: 100%;
+}
+
+.product-card h6 {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.product-card img {
+  max-height: 250px;
+}
+
+.product-card a {
+  text-decoration: none;
+}
+
+.product-images {
+  margin-bottom: 2em;
+}
+
+.product-images img {
+  max-width: 100%;
+  max-height: 500px;
+}
+
+.single-image {
+  background-color: var(--ime-panel);
+  width: 100%;
+  text-align: center;
+}
+
+.product-display-container {
+  min-height: 500px;
+}
+
+#product-nav {
+  margin-top: 0.5em;
+}
+
+#product-details {
+  padding: 1em;
+}
+
+/* ---- Slideshows ------------------------------------------------------- */
+
+.hm-slideshow {
+  height: 100%;
+}
+
+.carousel-inner {
+  background-color: var(--ime-panel);
+}
+
+.hm-slideshow .carousel-inner {
+  background-color: var(--ime-gray-dark);
+}
+
+.hm-slideshow .carousel-inner img {
+  margin: auto;
+}
+
+.carousel-control.left, .carousel-control.right {
+  background-image: none;
+  cursor: pointer;
+}
+
+/* ---- News ------------------------------------------------------------- */
+
+.post-card {
+  padding: 1em 1em 1em 0em;
+  background-color: var(--ime-panel);
+}
+
+.post-card .card-image {
+  max-height: 300px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 2em;
+}
+
+.post-card .post-title {
+  margin-bottom: 1em;
+}
+
+.post-card .post-title h3 a {
+  color: var(--ime-amber);
+  font-weight: bold;
+}
+
+.post-card .post-title h6 {
+  color: var(--ime-amber-dark);
+}
+
+.post-card .date {
+  font-size: 0.8em;
+  color: var(--ime-gray-dark);
+}
+
+.post-card img {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---- Homepage --------------------------------------------------------- */
+
+.homepage-hero-container {
+  padding: 0px;
+}
+
+#homepage-hero {
+  max-height: 350px;
+  overflow: hidden;
+}
+
+#homepage-hero img {
+  width: 100%;
+}
+
+.news-feed {
+  margin-top: 0.2em;
+}
+
+.news-feed .product-card {
+  background-color: var(--ime-panel);
+  padding: 1em 0em;
+  display: block;
+}
+
+.news-feed .product-card img {
+  max-height: 250px !important;
+  max-width: 80%;
+}
+
+.featured-products {
+  background-color: var(--ime-panel);
+  padding-top: 1em;
+  border-left: 1px solid var(--ime-gray);
+}
+
+.featured-products h3 {
+  text-align: center;
+  font-weight: bold;
+}

@@ -1,0 +1,26 @@
+{{- /*
+  A list of download links (manuals or firmware) for a product page.
+
+  Call it with a dict:
+    page   - the product page
+    files  - its front matter list, each item having "name" and "file"
+    empty  - the message to show when the list is empty
+*/ -}}
+{{- $page := .page -}}
+{{- with .files }}
+<ul>
+  {{- range . }}
+    {{- $file := .file -}}
+    {{- $name := .name | default $file -}}
+    {{- with $page.Resources.Get $file }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ $name }}</a>
+  </li>
+    {{- else }}
+      {{- errorf "%s: download %q is listed in the front matter but is not in the product's folder" $page.File.Path $file -}}
+    {{- end }}
+  {{- end }}
+</ul>
+{{- else }}
+<p>{{ .empty }}</p>
+{{- end }}

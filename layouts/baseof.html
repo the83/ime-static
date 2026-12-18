@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+{{- /*
+  The frame shared by every page: <head>, navigation bar and footer.
+  Each page type fills in the "main" block (see home.html, page.html,
+  products/page.html, etc.).
+*/ -}}
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+    <meta name="description" content="{{ with .Params.tagline }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+    <link href="https://fonts.googleapis.com/css?family=Inconsolata" rel="stylesheet">
+    <link rel="stylesheet" href="{{ "css/vendor/bootstrap-4.0.0-alpha.2-ime.min.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  </head>
+  <body>
+    {{ partial "navbar.html" . }}
+
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    {{ partial "footer.html" . }}
+
+    <script src="{{ "js/vendor/jquery-2.2.4.min.js" | relURL }}"></script>
+    <script src="{{ "js/vendor/tether-1.4.7.min.js" | relURL }}"></script>
+    <script src="{{ "js/vendor/bootstrap-4.0.0-alpha.2.min.js" | relURL }}"></script>
+    <script src="{{ "js/site.js" | relURL }}"></script>
+  </body>
+</html>

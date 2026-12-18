@@ -1,0 +1,22 @@
+{{- /*
+  A product's picture, name and one-line summary, linking to its page.
+  Used on the Products page and in "Featured Products" on the homepage.
+  Shows /images/default.png if the product has no images.
+*/ -}}
+{{- $img := "" -}}
+{{- with index (.Params.images | default slice) 0 -}}
+  {{- with $.Resources.Get . }}{{ $img = .RelPermalink }}{{ end -}}
+{{- end -}}
+<div class="card product-card">
+  <a href="{{ .RelPermalink }}">
+    <div class="card-image">
+      <img src="{{ $img | default ("images/default.png" | relURL) }}" alt="{{ .Title }}">
+    </div>
+  </a>
+  <div class="card-block">
+    <h6 class="card-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h6>
+    <p class="card-text">{{ .Params.tagline }}</p>
+  </div>
+</div>

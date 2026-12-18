@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "product_id": 18,
+    "name": "Stillson Hammer MK2 Manual (v1.5)",
+    "created_at": "2017-07-09T23:11:53.923762",
+    "updated_at": "2017-07-10T04:33:55.655696",
+    "manual": "stillsonMK2manual.pdf"
+  },
+  {
+    "id": 3,
+    "product_id": 14,
+    "name": "Zorlon Cannon MK2 manual",
+    "created_at": "2017-07-10T04:30:02.517278",
+    "updated_at": "2017-07-10T04:30:14.580583",
+    "manual": "zorlonmk2.pdf"
+  },
+  {
+    "id": 4,
+    "product_id": 18,
+    "name": "Stillson Hammer MK2 v1.666 manual addendum",
+    "created_at": "2017-07-10T04:33:36.250393",
+    "updated_at": "2017-07-10T04:33:55.66083",
+    "manual": "stillsonv1666addendum.pdf"
+  },
+  {
+    "id": 5,
+    "product_id": 15,
+    "name": "English Tear manual (4 trimmer version)",
+    "created_at": "2017-07-10T04:35:01.744899",
+    "updated_at": "2017-07-10T04:35:47.844971",
+    "manual": "ENGLISHTEARmanualV2.pdf"
+  },
+  {
+    "id": 6,
+    "product_id": 15,
+    "name": "English Tear manual (2 trimmer version)",
+    "created_at": "2017-07-10T04:35:22.56661",
+    "updated_at": "2017-07-10T04:35:47.848118",
+    "manual": "ENGLISHTEARmanual.pdf"
+  },
+  {
+    "id": 7,
+    "product_id": 12,
+    "name": "Iron Curtain Electronics VCG manual",
+    "created_at": "2017-07-10T04:37:14.228858",
+    "updated_at": "2019-11-23T14:44:38.66657",
+    "manual": "polivoksvcgmk2.pdf"
+  },
+  {
+    "id": 8,
+    "product_id": 11,
+    "name": "Iron Curtain Electronics Modulator manual",
+    "created_at": "2017-07-10T04:39:25.442534",
+    "updated_at": "2019-11-23T14:45:19.614674",
+    "manual": "polivoksMODmanual.pdf"
+  },
+  {
+    "id": 9,
+    "product_id": 10,
+    "name": "Iron Curtain Electronics VCA/ADSR manual",
+    "created_at": "2017-07-10T04:41:46.199797",
+    "updated_at": "2019-11-23T14:46:55.498525",
+    "manual": "polivoksVCAmanual.pdf"
+  },
+  {
+    "id": 10,
+    "product_id": 9,
+    "name": "Iron Curtain Electronics VCF manual",
+    "created_at": "2017-07-10T04:42:53.893589",
+    "updated_at": "2019-11-23T14:48:09.005741",
+    "manual": "polivoksVCFmk2quickstart.pdf"
+  },
+  {
+    "id": 11,
+    "product_id": 8,
+    "name": "A Sound of Thunder MK2 manual",
+    "created_at": "2017-07-10T04:47:15.368958",
+    "updated_at": "2017-07-10T04:47:27.50941",
+    "manual": "sotmk2QUICKSTART.pdf"
+  },
+  {
+    "id": 12,
+    "product_id": 7,
+    "name": "Tyme Sefari MK2 manual",
+    "created_at": "2017-07-10T04:49:56.652806",
+    "updated_at": "2017-07-10T04:50:19.973724",
+    "manual": "tsmk2manual.pdf"
+  },
+  {
+    "id": 13,
+    "product_id": 6,
+    "name": "Kermit manual",
+    "created_at": "2017-07-10T04:51:56.74924",
+    "updated_at": "2017-07-10T04:52:03.054438",
+    "manual": "kermitmanual.pdf"
+  },
+  {
+    "id": 14,
+    "product_id": 5,
+    "name": "Double Andore MK2 manual",
+    "created_at": "2017-07-10T04:53:45.040345",
+    "updated_at": "2017-07-10T04:53:57.38554",
+    "manual": "andoremk2manual.pdf"
+  },
+  {
+    "id": 15,
+    "product_id": 4,
+    "name": "Piston Honda MK2 manual",
+    "created_at": "2017-07-10T04:54:40.443113",
+    "updated_at": "2017-07-10T04:55:21.270225",
+    "manual": "pistonmk2.pdf"
+  },
+  {
+    "id": 16,
+    "product_id": 3,
+    "name": "Hertz Donut MK2 manual",
+    "created_at": "2017-07-10T04:56:44.496278",
+    "updated_at": "2017-07-10T04:56:55.508064",
+    "manual": "9791mk2manual.pdf"
+  },
+  {
+    "id": 17,
+    "product_id": 1,
+    "name": "Malgorithm MK2 manual",
+    "created_at": "2017-07-10T04:58:05.765738",
+    "updated_at": "2017-07-10T04:58:33.824289",
+    "manual": "malgorithmMk2Quickstart.pdf"
+  },
+  {
+    "id": 18,
+    "product_id": 16,
+    "name": "King Slender manual",
+    "created_at": "2017-07-10T05:13:36.421297",
+    "updated_at": "2017-07-10T05:13:53.73794",
+    "manual": "kingslendermanual.pdf"
+  },
+  {
+    "id": 20,
+    "product_id": 20,
+    "name": "Argos Bleak manual (v1.0)",
+    "created_at": "2017-08-22T17:50:10.933169",
+    "updated_at": "2017-08-22T17:50:19.057914",
+    "manual": "argos_bleak_manual_v10.pdf"
+  },
+  {
+    "id": 22,
+    "product_id": 18,
+    "name": "Stillson Hammer MK2 Manual (v2.0)",
+    "created_at": "2017-11-09T21:50:09.857993",
+    "updated_at": "2017-11-09T21:50:22.87877",
+    "manual": "stillsonMK2manual20.pdf"
+  },
+  {
+    "id": 24,
+    "product_id": 21,
+    "name": "Piston Honda MK3 manual (firmware 1.1)",
+    "created_at": "2018-04-24T21:29:06.407421",
+    "updated_at": "2018-04-24T21:29:23.621301",
+    "manual": "phmk3manual11.pdf"
+  },
+  {
+    "id": 27,
+    "product_id": 22,
+    "name": "Hertz Donut Mark III manual (English)",
+    "created_at": "2019-02-02T06:39:40.824131",
+    "updated_at": "2019-02-02T06:39:54.823016",
+    "manual": "hd3manual10.pdf"
+  },
+  {
+    "id": 28,
+    "product_id": 23,
+    "name": "Bionic Lester mark III manual",
+    "created_at": "2019-10-12T17:26:44.504528",
+    "updated_at": "2019-10-12T17:27:02.972096",
+    "manual": "lestermk3manual.pdf"
+  },
+  {
+    "id": 34,
+    "product_id": 24,
+    "name": "Kermit Mark III manual",
+    "created_at": "2020-02-04T10:43:40.617035",
+    "updated_at": "2020-02-04T10:43:44.935655",
+    "manual": "kermitmk3manual_1.pdf"
+  },
+  {
+    "id": 35,
+    "product_id": 24,
+    "name": "Kermit Mark III factory waveforms",
+    "created_at": "2020-04-09T06:56:22.796539",
+    "updated_at": "2020-04-09T06:56:35.76128",
+    "manual": "kermitwavesv3a.wav"
+  }
+]

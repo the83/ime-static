@@ -1,0 +1,7 @@
+# Hugo build output and caches (recreated by `make build` / `make serve`)
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# macOS
+.DS_Store

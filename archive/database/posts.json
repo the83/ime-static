@@ -1,0 +1,290 @@
+[
+  {
+    "id": 3,
+    "permalink": "666",
+    "title": "ARGOS BLEAK coming soon",
+    "content": "The new module ARGOS BLEAK will be released in August 2017. It is a control voltage processor and distributor that controls any four oscillators that respond to 1v/octave tuned voltages, making modules from different designers easily controllable from a common set of keyboard or sequence CVs with minimal hassle.  It has two calibrated inputs that can be routed to each of the four outputs on their own or in combination. A gate input instantly swaps the assignment of these inputs when enabled, for complex melodic transformations. Each oscillator CV output has dedicated, realtime controls for octave shift, fine tune, internal vibrato amount, and slew limiting (routable pre- or post- quantizer, may optionally be enabled by gate). The internal vibrato generator has master controls for sending the modulation signal to all selected channels in one motion. Semitone offsets for each channel are programmable with the selection buttons and rotary encoder. These settings are applied pre-quantizer and stored as one of 32 presets, sequenceable using the nearby \"CHORD\" CV input. The quantizer is similar to the Stillson Hammer's quantizer with the addition of trigger input and output. Panel size 15HP, MSRP $465 (USA).\n\n",
+    "created_at": "2017-07-01T22:07:10.128857",
+    "updated_at": "2017-07-10T06:16:25.656332"
+  },
+  {
+    "id": 4,
+    "permalink": "3235",
+    "title": "MODULES NOW AVAILABLE IN SEATTLE",
+    "content": "Modules are finally available in IME's hometown. <a href=\"http://www.patchwerks.com/\">Patchwerks</a> has now added a selection of modules to their recently expanded showroom at 3107 Eastlake Ave E, 98102. IME will also appear at their synthesizer meetup on Sunday, July 16 at Substantial in Capitol Hill.",
+    "created_at": "2017-07-12T18:10:54.05644",
+    "updated_at": "2017-07-12T18:11:45.937531"
+  },
+  {
+    "id": 5,
+    "permalink": "5",
+    "title": "Modules now available at Modular8, Portland",
+    "content": "A small selection of modules is now available at Modular8 in Portland. Go see their impressive showroom at 1416 SE Morrison St, 97214.",
+    "created_at": "2017-09-01T18:02:25.017808",
+    "updated_at": "2017-09-01T18:02:25.017808"
+  },
+  {
+    "id": 6,
+    "permalink": "6",
+    "title": "ARGOS BLEAK is available now",
+    "content": "The 4-channel oscillator driver <a href=\"http://www.industrialmusicelectronics.com/products/20\">ARGOS BLEAK</a> is now available. Contact your favorite dealer to arrange a demonstraton of purchase of this unique, powerful performance utility module. Some audio and video samples will be available soon to show several applications of this flexible design.",
+    "created_at": "2017-09-01T18:04:15.638273",
+    "updated_at": "2017-09-01T18:04:15.638273"
+  },
+  {
+    "id": 7,
+    "permalink": "422354",
+    "title": "ARGOS BLEAK/STILLSON HAMMER FIRMWARE UPDATES AVAILABLE",
+    "content": "Small firmware updates for Argos Bleak and Stillson Hammer have been released today. They improve tuning stability, and Argos Bleak's performance on different power supplies has improved. The Stillson Hammer now  briefly displays the last edited value if you move a slider while it is playing. Check the \"firmware\" tab of each respective product page to download.",
+    "created_at": "2017-09-08T20:25:03.062588",
+    "updated_at": "2017-09-08T20:25:03.062588"
+  },
+  {
+    "id": 8,
+    "permalink": "25524",
+    "title": "Argos Bleak 1.3 now available",
+    "content": "This firmware adds internal CV routing and CV delay features. No bug fixes, just fun features here. <a href=\"http://www.industrialmusicelectronics.com/products/20\">Go get it!</a>",
+    "created_at": "2017-09-15T07:21:35.267245",
+    "updated_at": "2017-09-15T07:21:35.267245"
+  },
+  {
+    "id": 9,
+    "permalink": "0942389042",
+    "title": "Argos Bleak output rotation ",
+    "content": "<iframe width=\"100%\" height=\"300\" scrolling=\"no\" frameborder=\"no\" src=\"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/342453602&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;visual=true\"></iframe>",
+    "created_at": "2017-09-15T07:25:02.479873",
+    "updated_at": "2017-09-15T07:25:02.479873"
+  },
+  {
+    "id": 10,
+    "permalink": "243834209",
+    "title": "Argos Bleak internal CV feedback",
+    "content": "\n\nUsing the IME Argos Bleak with its four channels arranged in a closed feedback loop, with delay. Absolutely no CV input to Argos bleak's quantizer is used, all pitch signals are generated through the feedback process. Synthwerks FSR-4 is used to control delay enable, quantizer enable, chord selection, and output rotation. The CV outputs control 1x Hertz Donut MKII and 1x Piston Honda MKII with low art enforcement provided by a Malgorithm MKII.\n<iframe width=\"100%\" height=\"300\" scrolling=\"no\" frameborder=\"no\" src=\"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/342599759&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;visual=true\"></iframe>",
+    "created_at": "2017-09-16T07:43:32.406001",
+    "updated_at": "2017-09-16T07:43:44.853265"
+  },
+  {
+    "id": 11,
+    "permalink": "239780312",
+    "title": "Stillson Hammer firmware 2.0 released",
+    "content": "Stillson Hammer mk][ firmware version 2.0 has been released. This update fully stabilizes the module and adds many features. It is recommended for all users. Beware, it will cause bursts programmed in previously existing sequences to sound differently, as that feature was overhauled.<br>\n\n<a href=\"http://www.industrialmusicelectronics.com/products/18\">Download the new firmware here.</a>",
+    "created_at": "2017-11-09T21:56:07.471968",
+    "updated_at": "2017-11-09T21:56:40.59328"
+  },
+  {
+    "id": 12,
+    "permalink": "324256",
+    "title": "Stillson Hammer firmware 2.01 available",
+    "content": "Stillson Hammer mk2 firmware has been updated to 2.01. This update fixes two minor bugs. There will be another update in the future, but I'm thinking of a fun feature or two to add before finishing that work. Stillson Hammer is about to be restocked at several dealers. This batch includes this latest firmware.\n\n<a href = \"http://www.industrialmusicelectronics.com/products/18\">Get the firmware here. </a>",
+    "created_at": "2017-12-04T08:44:12.441181",
+    "updated_at": "2017-12-04T08:44:12.441181"
+  },
+  {
+    "id": 13,
+    "permalink": "132144335",
+    "title": "ARGOS BLEAK FIRMWARE 1.5 NOW AVAILABLE",
+    "content": " NEW FEATURES:\n\nThe CV destination LED will now blink in time with the Vibrato LFO.\n\nVGM Arpeggio mode: This is a simple upward arpeggio in the style of programmable sound generator drivers from the mid-1980s. It rapidly steps through chord voices to give the illusion of a single chord sounding. To activate, press the channel button until you come to the slew mode selection S3. In this mode, vibrato will be disabled for that channel. Use the channel’s SLEW pot to adjust the speed of the arpeggio. Select the type of chord by rotating the channel’s VIBRATO pot. The harmonic quality of the chord may interact with the selected quantizer scale and the input CV value.\n\nBUG FIX:\n\nThe slew limiter in modes S0 and S1 will no longer get hung up in “laser mode”.\n\n<a href=\"http://www.industrialmusicelectronics.com/products/20\">Get it here.</a>",
+    "created_at": "2018-01-13T06:18:13.69996",
+    "updated_at": "2018-01-13T06:18:13.69996"
+  },
+  {
+    "id": 14,
+    "permalink": "morphingpresets",
+    "title": "ABOUT THE MARK III MORPHING PRESET MANAGER",
+    "content": "All Mark III Series modules from Industrial Music Electronics come with a standard preset manager interface.  This manager is the product of determined user interface research, and the successful solution to a number of modular synthesizer performance questions. The MORPHING PRESET MANAGER enables immediate control and recall of all panel parameters and significantly reduces the number of patch cords required to recreate carefully patched sounds in a live situation. It provides a new dimension of intense sonic transformation suitable for deep sound design or extended performance technique, for when you just don’t have enough cables or limbs to move the controls in the way that your imagination demands.\n<br>\nThe interface consists of an OLED display, rotary encoder, CV input, and an attenuator control.   The CV input responds to positive and negative voltages. Each module has a setting to limit the operation of the preset manager: for example, the Hertz Donut and Piston Honda oscillators’ managers can operate ONLY on the wave parameters, or on ALL controls including the frequency. The user may prefer to use the manager only as a timbral control, or also as the master pitch control in a sequenced performance. The interface and voltage thresholds are standardized across all Mark III modules, so a simple unbuffered multiple is sufficient to simultaneously drive the preset state of several modules.\n<br>\nPRESET MODE\n<br>\nWhen activated, the manager engages one of eight active presets. The preset may be selected by turning the encoder or by manipulating the CV input. The controls may be manipulated while this mode is active, and the module’s CV inputs will also respond. To change the data that is stored in the preset memory, hold down the encoder button while moving the control you’d like to change.  The eight presets can then be stored to nonvolatile memory that will endure power-downs and firmware upgrades.\n<br>\nMORPH MODE\n<br>\nWhen Morph mode is active, the managed controls are put under full control of the preset. The CV inputs will still respond to external voltages. Select a “base” preset by turning the rotary encoder: its button and menu settings will become the basic setting for the morph. The Morph CV input (and the attenuator/offset knob) will then morph ALL of the managed knob/slider controls from one preset to the next, operating over the entire active memory. For example, while using a Piston Honda Mark III, imagine the three waveform morphing axes setting a point within a “cube” of waveforms. By enabling the morphing presets, you are traveling in a straight line between each of these points, navigating a 3-dimensional timbral pathway using a single control voltage. This is something that would take several channels of programmed control voltages (and much more time) to repeatably recreate without the preset manger.\n<br>\nOTHER CONVENIENCES\n<br>\nStored presets may be recalled from nonvolatile backup at any time. The behavior of the CV input and attenuator can be set in several different ways, from the expected attenuator behavior, to offset, to triggered preset advance,  to triggered random preset generation. The preset menu provides initialization and randomization functions that work on the sound even if the preset manager is not active. The random generator tactfully selects sound parameters with carefully considered probabilities and awareness of other states of the preset, resulting in a new tone that more often than not sits in a previously unexplored “sweet spot” of the module’s possibilities.\n<br>\nThe first deployment of the MORPHING PRESET MANAGER will be at the end of March 2018 with the release of Piston Honda Mark III, with others to follow in the summer. A full video demonstration will be recorded and released as soon as the final faceplates are installed.",
+    "created_at": "2018-03-12T08:41:56.443661",
+    "updated_at": "2018-03-12T08:46:34.868587"
+  },
+  {
+    "id": 15,
+    "permalink": "21123",
+    "title": "Piston Honda Mk3 firmware 1.2 released",
+    "content": "Bug fixes:<br>\nA test condition escaped the test mode enclosure and sometimes led to ADC slowdown at startup. It has been eliminated.<br>\nNew feature: Startup preset mode changed.<br>\nUnder the \"Startup\" item in the global options menu, you may now select \"Preset off\", \"Preset x\", or \"Morph x\" where x is the preset number of 1-8. When the system is restarted, the module will boot into the specified mode with the preset number selected. Note that if your Preset Knob Mode is set to offset and the physical position of the preset attenuator knob is not zero  (or if voltage is present on the Preset CV input), this will affect the selected preset number.\n\n<a href=\"http://www.industrialmusicelectronics.com/products/21\">Get it here.</a>",
+    "created_at": "2018-08-15T05:45:13.199056",
+    "updated_at": "2018-08-15T05:48:41.893002"
+  },
+  {
+    "id": 16,
+    "permalink": "39234",
+    "title": "STILLSON HAMMER MK2 FIRMWARE v2.2 RELEASED",
+    "content": "\nNEW FEATURE:\n<br>Burst behavior has been overhauled again. The default INIT behavior for the BURST SPEED page is to set the time to 32nd note retrigger. You can now get audible results simply by setting a BURST COUNT on the desired step without needing to switch to the SPEED page.\n<br>Initialize your sequences for best results. This upgrade may cause slightly different behavior in older sequences that make heavy use of the burst and slide functions\n<br>BUGS FIXED:\n<br>CV response time and slide adjusted. The sequencer now has a much snappier character compared to previous 2.0 versions.\n<br>Burst random works again (access page by holding shift and pressing COUNT). The slider now sets the probability on that step of a burst retrigger event sounding on the gate output. You must set this probability for any steps that a running burst may overlap.\n<br>Burst retrigger timing now properly follows the clock divider.\n<br>Burst retrigger will NOT cause the associated CV output to update in the \"CV GATE TIE MODE\" unless there is also an active GATE on the same step.\n<br><a href=\"http://www.industrialmusicelectronics.com/products/18\">Get it here</a>",
+    "created_at": "2018-08-18T05:05:38.149829",
+    "updated_at": "2018-08-18T05:06:18.422183"
+  },
+  {
+    "id": 17,
+    "permalink": "4242352",
+    "title": "Stillson Hammer firmware version 2.25 released",
+    "content": "This firmware update is recommended for all users. It fixes a bug that causes track mutes on CV outputs to not work depending on the state of the slide programming.<br>\n<a href=\"http://www.industrialmusicelectronics.com/products/18\"> Get it here </a>",
+    "created_at": "2018-09-01T23:07:19.741927",
+    "updated_at": "2018-09-01T23:07:19.741927"
+  },
+  {
+    "id": 18,
+    "permalink": "fdadsffd",
+    "title": "PISTON HONDA MK3 - JAPANESE FIRMWARE RELEASED",
+    "content": "メニューを日本語化したPiston Hondaの特別新ファームが完成しました。\n<a href=\"http://www.industrialmusicelectronics.com/products/21\">Download</a>",
+    "created_at": "2018-11-16T07:42:56.287646",
+    "updated_at": "2018-11-16T07:42:56.287646"
+  },
+  {
+    "id": 19,
+    "permalink": "fsdjafsdj",
+    "title": "Stillson Hammer firmware V2.26 released",
+    "content": "Changing the clock division of track 1 would sometimes cause the timing of other tracks to be affected. Fixed.\nGate lengths are now properly scaled to the correct length on clock divided tracks.\n<a href=\"http://www.industrialmusicelectronics.com/products/18\"> download</a>",
+    "created_at": "2018-11-21T02:16:32.352319",
+    "updated_at": "2018-11-21T02:16:32.352319"
+  },
+  {
+    "id": 20,
+    "permalink": "134155",
+    "title": "Hertz Donut Mark III released",
+    "content": "Shipments have started. The Hertz Donut Mark III should be available from your favorite modular synthesizer dealer shortly. The manual has been posted on the product page. We're making some more demonstration videos that will become available soon.",
+    "created_at": "2019-01-31T16:19:48.804039",
+    "updated_at": "2019-01-31T16:19:48.804039"
+  },
+  {
+    "id": 21,
+    "permalink": "sfafafs",
+    "title": "Hertz Donut mark III firmware 1.1 released",
+    "content": "A small bugfix firmware for the new Hertz Donut is now available, featuring the highly-demanded encoder update. <a href = \"http://www.industrialmusicelectronics.com/products/22\"> Get it here.</a>",
+    "created_at": "2019-03-02T09:23:22.342417",
+    "updated_at": "2019-03-02T09:23:22.342417"
+  },
+  {
+    "id": 22,
+    "permalink": "1243243",
+    "title": "HERTZ DONUT AND PISTON HONDA FIRMWARE UPDATES",
+    "content": "New firmware for the Hertz Donut and Piston Honda is now available. The Hertz Donut has several bugfixes and faster ADC response. The Piston Honda has faster ADCs as well. Download the firmware on the respective product pages.",
+    "created_at": "2019-05-03T08:25:06.549951",
+    "updated_at": "2019-05-03T08:25:06.549951"
+  },
+  {
+    "id": 23,
+    "permalink": "23142",
+    "title": "EVEN MORE HERTZ DONUT AND PISTON HONDA FIRMWARE UPDATES ",
+    "content": "Both Hertz Donut and Piston Honda have been updated to firmware 1.5. Download the updates under the relevant \"PRODUCTS\" page.\nPiston Honda:\nBug fixes:\nEliminated leading zeroes from frequency display.\nY axis attenuator properly updates either oscillator selection.\nNew features:\nExtended frequency resolution. Fine tune is finer, attenuated modulation is more subtle.\nUnison selections now feature fifths (like Hertz Donut)\n\nHertz Donut:\nBug fixes:\nDeglitched phase distortion knob and CV input.\nRemoved noise from the entrance of the resonance parameter.\nEliminated leading zeroes from frequency display.\nNew features:\nExtended frequency resolution. Fine tune is finer, attenuated modulation is more subtle.\nNew shortcut: hold OP B SELECT and turn encoder to change octave of main oscillator (like Piston Honda)\nWider range coarse control in operator Free mode",
+    "created_at": "2019-05-20T18:51:35.61111",
+    "updated_at": "2019-05-20T18:51:35.61111"
+  },
+  {
+    "id": 24,
+    "permalink": "24325",
+    "title": "HERTZ DONUT bugfix",
+    "content": "The Hertz Donut firmware has been updated again, fixing a bug on the modulation operator's upper frequency limit. Please install again. <p><a href=\"http://www.industrialmusicelectronics.com/products/22\"> HERE</a>",
+    "created_at": "2019-05-23T06:57:39.027206",
+    "updated_at": "2019-05-23T06:57:39.027206"
+  },
+  {
+    "id": 25,
+    "permalink": "sfafd",
+    "title": "HERTZ DONUT AND PISTON HONDA FIRMWARE UPDATES",
+    "content": "The firmware of both Piston Honda and Hertz Donut Mark III has been updated. These updates harmonize the scaling of the preset CV input, so when using a single multed voltage to the preset CV input of several Mark III modules, the presets will switch or morph with a consistent behavior across all modules. ",
+    "created_at": "2019-11-12T10:47:06.969776",
+    "updated_at": "2019-11-12T10:47:06.969776"
+  },
+  {
+    "id": 26,
+    "permalink": "lesterrelease",
+    "title": "Bionic Lester Mark III released",
+    "content": "The Bionic Lester Mark III, a dual digital filter with morphing mode, overdrive, comb filter, and presets, has been released.\n<a href=\"http://www.industrialmusicelectronics.com/products/23\"> Module information</a>",
+    "created_at": "2020-02-19T18:41:28.420613",
+    "updated_at": "2020-02-19T18:41:28.420613"
+  },
+  {
+    "id": 27,
+    "permalink": "kermitrelease",
+    "title": "Kermit Mark III released",
+    "content": "The Kermit Mark III, a 4-channel tempo-syncing modulator with many generation modes and preset management, has been released.\n<a href=\"http://www.industrialmusicelectronics.com/products/24\">Module Information</a>",
+    "created_at": "2020-02-19T18:42:25.507025",
+    "updated_at": "2020-02-19T18:42:25.507025"
+  },
+  {
+    "id": 28,
+    "permalink": "23441214",
+    "title": "Kermit firmware v1.1 released",
+    "content": "Kermit has a few small bug fixes addressed in <a href=\"http://www.industrialmusicelectronics.com/products/24/\">this new firmware</a>.",
+    "created_at": "2020-03-03T15:41:29.783297",
+    "updated_at": "2020-03-03T15:41:29.783297"
+  },
+  {
+    "id": 29,
+    "permalink": "23434143",
+    "title": "KERMIT and PISTON HONDA firmware release",
+    "content": "New firmware for Kermit and Piston Honda mark III have been released. The Piston Honda has a new menu option to allow CV modulation of FM amount. The Kermit firmware fixes numerous small bugs and adds user calibration of the tempo meter. See the appropriate pages under \"PRODUCTS\" of this website.",
+    "created_at": "2020-04-30T02:13:35.85826",
+    "updated_at": "2020-04-30T02:13:35.85826"
+  },
+  {
+    "id": 30,
+    "permalink": "12123132",
+    "title": "Hertz Donut and Piston Honda firmware updates!!!",
+    "content": "Small updates for the two IME mkIII oscillators, <a href=\"http://www.industrialmusicelectronics.com/products/22\">Hertz Donut</a> and <a href=http://www.industrialmusicelectronics.com/products/21\">Piston Honda</a>. CV input latency is much improved, among other small improvements.",
+    "created_at": "2020-07-13T10:22:15.568098",
+    "updated_at": "2020-07-13T10:22:15.568098"
+  },
+  {
+    "id": 31,
+    "permalink": "4235245",
+    "title": "PISTON, DONUT, LESTER FIRMWARE UPDATES",
+    "content": "Small bugfixes have been made to the recent Hertz Donut and Piston Honda firmware updates. A third update has been uploaded for Bionic Lester, with similar CV improvements. Visit the appropriate model's page on the \"PRODUCTS\" tab of this website to download.",
+    "created_at": "2020-09-30T03:56:15.93753",
+    "updated_at": "2020-09-30T03:56:15.93753"
+  },
+  {
+    "id": 32,
+    "permalink": "43234",
+    "title": "new videos from SYNTH DIY GUY",
+    "content": "Quincas (Synth DIY Guy) has made some excellent videos of the Kermit and Piston Honda Mark III. \n\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/TsihVQLLM_8\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>\n\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/tyj5Sgp_DbU\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>",
+    "created_at": "2020-10-01T14:55:34.387494",
+    "updated_at": "2020-10-01T14:55:34.387494"
+  },
+  {
+    "id": 33,
+    "permalink": "34234",
+    "title": "NEW HERTZ DONUT and PISTON HONDA mk3 FIRMWARE",
+    "content": "Added \"CV Response\" menu option in Global menu. Allows user adjustment of CV filtering for a balance between 1v/oct input latency and frequency stability. It has three different settings. If your selection causes the CV input to freeze up, use the nearby \"Reboot\" command. Your selection will be properly stored to nonvolatile memory in any case.\n\nIf your frequency stability problems persist, investigate all power and USB connections going into the modular system, try a different AC outlet, and check for possible sources of RF interference in the room. Adding ferrite beads to USB and DC power cables has been helpful in some cases.",
+    "created_at": "2021-11-11T04:45:33.115291",
+    "updated_at": "2021-11-11T04:45:49.570825"
+  },
+  {
+    "id": 34,
+    "permalink": "32525",
+    "title": "\"NEW\" KERMIT MK3 FIRMWARE",
+    "content": "Improved tempo sync behavior and eliminated the “48 hour freeze” bug once and for all. All Kermits built late in this year’s production run have already had this installed.",
+    "created_at": "2021-11-11T04:46:14.563433",
+    "updated_at": "2021-11-11T04:46:14.563433"
+  },
+  {
+    "id": 35,
+    "permalink": "3243",
+    "title": "NEW ARGOS BLEAK firmware",
+    "content": "This is an experimental firmware release. The previous version 1.5 remains available on the website if a downgrade is necessary.  The CV inputs have a higher sampling rate now, BUT in some situations you may notice some instability on input B. There is also a new slew mode “S4” which vaguely resembles the “stupid” tracking mode from old versions of the Hertz Donut. ",
+    "created_at": "2021-11-11T04:46:39.698444",
+    "updated_at": "2021-11-11T04:46:39.698444"
+  },
+  {
+    "id": 36,
+    "permalink": "321321",
+    "title": "GARAGE SALE - OLD MODULES",
+    "content": "For the last several months I've been building some old MK1 and MK2 modules from old parts and assemblies. If you're interested, please send your wishlist to sales@industrialmusicelectronics.com.",
+    "created_at": "2023-12-31T22:13:26.389813",
+    "updated_at": "2023-12-31T22:13:26.389813"
+  },
+  {
+    "id": 37,
+    "permalink": "124324423",
+    "title": "GARAGE SALE PHASE II",
+    "content": "After many unforeseen challenges, the Tyme Sefari / Double Andore MKII orders have been completed. <br>\nFirst, we have finally achieved a good stock of the Mark III series modules. Please contact your favorite dealer. All modules are currently in good supply with new designs to debut this year.<br>\n As the Garage Sale continues, I have reissued the first three Harvestman modules. Malgorithm, Zorlon Cannon, Tyme Sefari MK1. NOS faceplates are used while stock remains. The circuit layouts have changed slightly to include reverse power protection and modern jacks/switches, as well as pots and resistor packs that do not degrade over time.  These are available as preorders, built by hand in the same original style of 2007. If you are interested, please contact sales@industrialmusicelectronics.com . These modules are a lot faster to build than last year's MK2 projects. Other old modules may be available, so feel free to send your wishlist by email.",
+    "created_at": "2025-03-07T16:22:40.038809",
+    "updated_at": "2025-03-07T16:22:40.038809"
+  },
+  {
+    "id": 70,
+    "permalink": "24313423",
+    "title": "STORE UPDATE",
+    "content": "Thank you for your support and patience over the last 2 years of Garage Sale. The final outstanding email orders are shipping as I rebuild from the partial loss of my order spreadsheet. IME is migrating regular production modules to the revised Store page:\n<br>\n<a href=\"http://store.industrialmusicelectronics.com\">http://store.industrialmusicelectronics.com</a>\n<br>\nHelp yourself to the long-delayed small utility modules MULTIPLE MIGGS MK2, THE DESTABILIZER, and KING SLENDER MK2 now in production and shipping, as well as the new IRON CURTAIN device HARMONICS. Delivery times for active products on the store page are 1-2 weeks, allowing for final assembly and test.   Please excuse the temporary photographs as I have not been able to do a proper photo session. Stock numbers listed on the website are accurate. Restocks happen once or twice a month, with a new “surprise” item added each time.  I’ll update the store again in a few days with MALGORITHM MK1, TYME SEFARI (MK1 and MK2), leftover AGGRO EDDIE, and some B-stock MK3 items once outstanding orders for those have been shipped.\n<br>\nI have a large body of unreleased work dating from 2019 onward. These devices were not able to be produced due to external factors. Until now IME has been focused on producing large numbers of devices mostly sold by dealers. This meant that smaller designs and more experimental work wouldn’t get produced. Since the demise of our former manufacturing partner DARKPLACE, I have been reconfiguring for in-house assembly and shipping, aided by projects such as the BIONIC LESTER/AGGRO EDDIE.  Now I am able to quickly and efficiently produce these unreleased designs and new ideas as well, in appropriate quantities. The aluminum faceplates were a huge bottleneck in the production, so the default mode of the modules has shifted to ornately designed black and gold faceplates. Should some dealers stock a new design in quantity, aluminum faceplates will be produced on a case-by-case basis. Black faceplates will gradually become available for all past modules.\n<br>\nLAST CALL FOR PISTON HONDA MK1 PREORDERS: \nThe final revision PH1 boards have arrived here and I’m testing the first example now. There were a small number of preorders on this one, and they’ll start shipping next week. I have a few more preorder units available for $400. With your preorder you’ll get:\n<br>\n- Black faceplate PH1\n- An aluminum faceplate provided to you when available\n- A full set of 6 expansion ROMs onboard\n<br>\nAfter the preorder period expires, the price of the module increases and the ROMs are not included.\n\nContact sales AT industrialmusicelectronics.com to organize a preorder.\n<br>\nZORLON CANNON MK2 PREORDERS OPEN:\n<br>\nAs I prepare to do the layout for the highly anticipated Double Andore MK1 rerelease, I’m getting the Zorlon mk2 out there first.  This is a rerelease of great personal significance to me. The design is one of my favorites, but the first execution in 2013 was flawed. The rerelease features a completely reworked power and voltage reference system, debugged top half LED circuit, improved PCB layout, and multiturn calibration trimmers. These will mostly be produced with black faceplates. I have exactly 8 aluminum faceplates in used condition that will be offered to the first 8 preorders that express interest. There will not be another run of aluminum faceplates. $400, ships in 6 weeks, preorder now, sales AT industrialmusicelectronics.com.\n<br>\nDOUBLE ANDORE MK1 INTEREST CHECK\n<br>\nIf you are interested in purchasing a Double Andore MK1 rerelease in the coming weeks, email sales AT industrialmusicelectronics.com to declare your interest. I’m not yet accepting orders but I am gathering names. ",
+    "created_at": "2025-11-04T14:37:20.041291",
+    "updated_at": "2025-11-04T14:41:33.701852"
+  }
+]

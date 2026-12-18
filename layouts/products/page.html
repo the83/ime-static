@@ -1,0 +1,91 @@
+{{- /*
+  A single product page: pictures on the left, and tabs on the right for
+  Description, Specs, Manual and Firmware.
+
+  Everything comes from the product's folder in content/products/<name>/:
+    - the text below the front matter is the Description tab
+    - front matter "specs" is the Specs tab
+    - "images", "manuals" and "firmware" name files in the same folder
+
+  If the front matter names a file that isn't in the folder, the build stops
+  with an error saying which one, so broken download links can't be published.
+*/ -}}
+{{ define "main" }}
+{{- $page := . -}}
+{{- $images := slice -}}
+{{- range .Params.images -}}
+  {{- with $page.Resources.Get . -}}
+    {{- $images = $images | append .RelPermalink -}}
+  {{- else -}}
+    {{- errorf "%s: image %q is listed in the front matter but is not in the product's folder" $page.File.Path . -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12">
+      {{ partial "breadcrumbs.html" . }}
+    </div>
+  </div>
+
+  <div class="product-display-container">
+    <div class="row product-header">
+      <div class="col-sm-6 product-name">
+        <h3>{{ .Title }}</h3>
+      </div>
+      <div class="col-sm-6 model-number">
+        <h3 class="pull-sm-right">model {{ .Params.model_number }}</h3>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 product-images">
+        {{- if gt (len $images) 1 }}
+          {{ partial "slideshow.html" (dict "id" "product-slideshow" "class" "hm-slideshow" "images" $images) }}
+        {{- else }}
+        <div class="single-image">
+          <img src="{{ index $images 0 | default ("images/default.png" | relURL) }}" alt="{{ .Title }}">
+        </div>
+        {{- end }}
+      </div>
+
+      <div class="col-md-6">
+        <div id="product-nav">
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+              <a class="nav-link active" data-toggle="tab" href="#description" role="tab">Description</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#specs" role="tab">Specs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#manual" role="tab">Manual</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#firmware" role="tab">Firmware</a>
+            </li>
+          </ul>
+        </div>
+
+        <div id="product-details" class="tab-content">
+          <div class="tab-pane fade in active" id="description" role="tabpanel">
+            <div class="text-block">{{ .Content }}</div>
+          </div>
+
+          <div class="tab-pane fade" id="specs" role="tabpanel">
+            <div class="text-block">{{ with .Params.specs }}{{ $page.RenderString . }}{{ end }}</div>
+          </div>
+
+          <div class="tab-pane fade" id="manual" role="tabpanel">
+            {{ partial "file-list.html" (dict "page" $page "files" .Params.manuals "empty" "No manuals available for this product.") }}
+          </div>
+
+          <div class="tab-pane fade" id="firmware" role="tabpanel">
+            {{ partial "file-list.html" (dict "page" $page "files" .Params.firmware "empty" "No firmware available for this product.") }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{ end }}

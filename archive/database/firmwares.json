@@ -1,0 +1,137 @@
+[
+  {
+    "id": 2,
+    "product_id": 3,
+    "name": "Hertz Donut mk2 firmware 2.0",
+    "description": null,
+    "created_at": "2017-07-02T22:00:15.239731",
+    "updated_at": "2017-07-02T22:00:51.946248",
+    "firmware": "donutFW20.zip"
+  },
+  {
+    "id": 4,
+    "product_id": 14,
+    "name": "Zorlon Cannon MK2 firmware v2.0",
+    "description": null,
+    "created_at": "2017-07-10T04:29:31.620425",
+    "updated_at": "2017-07-10T04:30:14.576214",
+    "firmware": "zorlonFW20.zip"
+  },
+  {
+    "id": 6,
+    "product_id": 4,
+    "name": "Piston Honda MK2 firmware v2.52",
+    "description": null,
+    "created_at": "2017-07-10T04:54:58.588897",
+    "updated_at": "2017-07-10T04:55:21.258775",
+    "firmware": "pistonFW252.zip"
+  },
+  {
+    "id": 8,
+    "product_id": 1,
+    "name": "Malgorithm MK2 firmware v1.666",
+    "description": null,
+    "created_at": "2017-07-10T04:58:11.702962",
+    "updated_at": "2017-07-10T04:58:33.821136",
+    "firmware": "malgorithmFW1666.zip"
+  },
+  {
+    "id": 16,
+    "product_id": 20,
+    "name": "Argos Bleak (firmware version 1.5)",
+    "description": null,
+    "created_at": "2018-01-13T06:12:24.918298",
+    "updated_at": "2018-01-13T06:12:39.70878",
+    "firmware": "argosFW15.zip"
+  },
+  {
+    "id": 17,
+    "product_id": 21,
+    "name": "Piston Honda factory wave set 1.0",
+    "description": null,
+    "created_at": "2018-04-18T20:57:12.287973",
+    "updated_at": "2018-04-18T20:57:32.271098",
+    "firmware": "phfactory.zip"
+  },
+  {
+    "id": 25,
+    "product_id": 18,
+    "name": "Stillson Hammer mk2 firmware v2.26",
+    "description": null,
+    "created_at": "2018-11-21T02:17:04.733201",
+    "updated_at": "2018-11-21T02:17:24.40666",
+    "firmware": "stillsonFW226.zip"
+  },
+  {
+    "id": 40,
+    "product_id": 21,
+    "name": "Piston Honda mk3 Firmware v1.6  (Japanese)",
+    "description": null,
+    "created_at": "2019-11-12T10:34:54.263111",
+    "updated_at": "2019-11-12T10:35:00.345606",
+    "firmware": "pistonmk3fwv16J.zip"
+  },
+  {
+    "id": 49,
+    "product_id": 23,
+    "name": "Bionic Lester firmware v1.3",
+    "description": null,
+    "created_at": "2020-09-30T03:50:37.190096",
+    "updated_at": "2020-09-30T03:50:49.558799",
+    "firmware": "lestermk3fwv13.zip"
+  },
+  {
+    "id": 52,
+    "product_id": 22,
+    "name": "Hertz Donut Mark III firmware v1.75",
+    "description": null,
+    "created_at": "2021-11-11T04:47:47.770752",
+    "updated_at": "2021-11-11T04:48:03.497158",
+    "firmware": "donutmk3v175.zip"
+  },
+  {
+    "id": 53,
+    "product_id": 21,
+    "name": "Piston Honda mk3 Firmware v1.85 (English)",
+    "description": null,
+    "created_at": "2021-11-11T04:48:45.324281",
+    "updated_at": "2021-11-11T04:48:59.934739",
+    "firmware": "pistonmk3v185.zip"
+  },
+  {
+    "id": 54,
+    "product_id": 24,
+    "name": "Kermit Mark III firmware v1.5",
+    "description": null,
+    "created_at": "2021-11-11T04:49:46.686848",
+    "updated_at": "2021-11-11T04:49:57.059808",
+    "firmware": "kermitmk3fw15.zip"
+  },
+  {
+    "id": 55,
+    "product_id": 20,
+    "name": "Argos Bleak (firmware version 2.0b, experimental)",
+    "description": null,
+    "created_at": "2021-11-11T04:56:23.501452",
+    "updated_at": "2021-11-11T04:56:38.896965",
+    "firmware": "argosfw20.zip"
+  },
+  {
+    "id": 57,
+    "product_id": 23,
+    "name": "Bionic Lester MK3 firmware V2.0",
+    "description": null,
+    "created_at": "2026-11-04T03:54:27.333429",
+    "updated_at": "2026-11-04T03:54:41.35427",
+    "firmware": "Bionic_Lester_MK3_v20.zip"
+  },
+  {
+    "id": 58,
+    "product_id": 7,
+    "name": "Tyme Sefari MK2 firmware v2.0",
+    "description": null,
+    "created_at": "2026-11-04T03:55:14.720651",
+    "updated_at": "2026-11-04T03:55:33.454573",
+    "firmware": "Tyme_Sefari_MK2_v20.zip"
+  }
+]

@@ -1,0 +1,42 @@
+{{- /*
+  Homepage: the big slideshow, every news post (newest first), and a column
+  of randomly chosen "Featured Products".
+
+  Featured products: every product tile is written into the page, and
+  static/js/site.js picks params.featuredProducts (hugo.toml) of them at
+  random on each visit. Without JavaScript, the newest ones show.
+
+  The slideshow pictures are in static/images/. Edit the list below to change them.
+*/ -}}
+{{ define "main" }}
+<div class="hidden-md-down">
+  <div class="container homepage-hero-container">
+    <div id="homepage-hero">
+      {{ partial "slideshow.html" (dict
+        "id" "homepage-slideshow"
+        "images" (slice ("images/polivoks_system.png" | relURL) ("images/orange_system.jpg" | relURL) ("images/oscilloscope.jpg" | relURL))
+        "alts" (slice "Polivoks" "Drugs" "Oscilloscope")
+      ) }}
+    </div>
+  </div>
+</div>
+
+<div class="container news-feed">
+  <div class="row flex-items-xs-left">
+    <div class="col-xs-12 col-sm-8">
+      {{- range (site.GetPage "/news").Pages.ByDate.Reverse }}
+        {{ partial "post-card.html" . }}
+      {{- end }}
+    </div>
+
+    <div class="col-xs-12 col-sm-4 featured-products" data-featured-count="{{ site.Params.featuredProducts }}">
+      <h3>Featured Products</h3>
+      {{- range $i, $p := (site.GetPage "/products").Pages.ByDate.Reverse }}
+      <div class="featured-product"{{ if ge $i site.Params.featuredProducts }} hidden{{ end }}>
+        {{ partial "product-tile.html" $p }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</div>
+{{ end }}

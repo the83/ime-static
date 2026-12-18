@@ -1,0 +1,57 @@
+# Site configuration. See README.md for what each setting is for.
+
+# The address the site will be published at. Change this if the domain changes.
+baseURL = "https://www.industrialmusicelectronics.com/"
+title = "Industrial Music Electronics"
+locale = "en-us"
+
+# Dates are shown in Pacific time, as on the old site.
+timeZone = "America/Los_Angeles"
+
+# Not used by this site; turned off so Hugo doesn't generate empty pages.
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+
+[params]
+  description = "Industrial Music Electronics: modular synthesizer instruments, firmware and manuals."
+  # How many random products to show under "Featured Products" on the homepage.
+  featuredProducts = 5
+
+# The navigation bar. Add, remove or reorder items here; lower weight = further left.
+[menus]
+  [[menus.main]]
+    name = "Products"
+    pageRef = "/products"
+    weight = 10
+  [[menus.main]]
+    name = "News"
+    pageRef = "/news"
+    weight = 20
+  [[menus.main]]
+    name = "Dealers"
+    pageRef = "/dealers"
+    weight = 30
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 40
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 50
+  [[menus.main]]
+    name = "Store"
+    url = "http://store.industrialmusicelectronics.com/"
+    weight = 60
+
+[module.hugoVersion]
+  # Hugo warns if it is older than this. Keep in step with the Makefile.
+  min = "0.172.0"
+
+[minify.tdewolff.html]
+  # The breadcrumb and menu rely on the spaces between items; without this,
+  # `make build` (which minifies) would squeeze them together.
+  keepWhitespace = true
+
+[markup.goldmark.renderer]
+  # Allow raw HTML inside Markdown files (product specs and descriptions use it).
+  unsafe = true

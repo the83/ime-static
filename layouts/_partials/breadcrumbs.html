@@ -1,0 +1,18 @@
+{{- /*
+  The "home > section > page" trail at the top of each page.
+  Shows Home, then the page's section (e.g. Products) if it has one,
+  then the page's own title.
+*/ -}}
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">
+    <a href="{{ "/" | relURL }}">Home</a>
+  </li>
+  {{- if and .IsPage .Parent (not .Parent.IsHome) }}
+  <li class="breadcrumb-item">
+    <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+  </li>
+  {{- end }}
+  <li class="breadcrumb-item active">
+    {{ .Title }}
+  </li>
+</ol>

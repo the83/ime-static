@@ -1,0 +1,16 @@
+{{- /* A single news post. */ -}}
+{{ define "main" }}
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12">
+      {{ partial "breadcrumbs.html" . }}
+    </div>
+  </div>
+
+  <div class="row flex-items-xs-center">
+    <div class="m-x-auto col-xs-12">
+      {{ partial "post-card.html" . }}
+    </div>
+  </div>
+</div>
+{{ end }}

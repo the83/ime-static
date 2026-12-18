@@ -1,0 +1,23 @@
+{{- /* The Products page: a grid of every product, three per row, newest first. */ -}}
+{{ define "main" }}
+<div class="container">
+  {{ partial "breadcrumbs.html" . }}
+</div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12">
+      {{- $products := .Pages.ByDate.Reverse }}
+      {{- range seq 0 3 (sub (len $products) 1) }}
+      <div class="row justify-content-center">
+        {{- range first 3 (after . $products) }}
+        <div class="col-xs-12 col-md-4">
+          {{ partial "product-tile.html" . }}
+        </div>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</div>
+{{ end }}

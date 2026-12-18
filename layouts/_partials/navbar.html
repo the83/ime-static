@@ -1,0 +1,48 @@
+{{- /*
+  Top navigation bar. The links come from [menus] in hugo.toml.
+  Wide screens show the links inline; narrow screens show a ☰ button that
+  opens the same links as a list.
+*/ -}}
+{{- $page := . -}}
+<div class="container top-nav">
+  <nav class="navbar navbar-static-top navbar-light">
+    <a class="navbar-brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+
+    <ul class="nav navbar-nav hidden-sm-down">
+      {{- range site.Menus.main }}
+      <li class="nav-item">
+        <a href="{{ .URL }}" class="nav-link{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} active{{ end }}">
+          {{ .Name }}
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+
+    <div>
+      <button
+        type="button"
+        class="navbar-toggler collapsed hidden-md-up pull-xs-right"
+        data-toggle="collapse"
+        data-target="#collapsing-navbar"
+        aria-expanded="false"
+        aria-controls="collapsing-navbar"
+        >
+        &#9776;
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+    </div>
+
+    <div id="collapsing-navbar" class="collapse">
+      <ul class="nav navbar-nav">
+        <li{{ if .IsHome }} class="active"{{ end }}>
+          <a href="{{ "/" | relURL }}">Home</a>
+        </li>
+        {{- range site.Menus.main }}
+        <li{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} class="active"{{ end }}>
+          <a href="{{ .URL }}">{{ .Name }}</a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </nav>
+</div>

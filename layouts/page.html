@@ -1,0 +1,24 @@
+{{- /*
+  Simple text pages: About, Contact, Dealers (content/about.md etc.).
+  If the page's front matter has "image", it is shown in a column on the right.
+*/ -}}
+{{ define "main" }}
+<div class="static-page container">
+  {{ partial "breadcrumbs.html" . }}
+
+  <div class="row">
+    {{- with .Params.image }}
+    <div class="col-sm-8">
+      {{ $.Content }}
+    </div>
+    <div class="col-sm-4">
+      <img src="{{ . | relURL }}" alt="{{ $.Title }}" class="pull-sm-right img-fluid">
+    </div>
+    {{- else }}
+    <div class="col-xs-12">
+      {{ .Content }}
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

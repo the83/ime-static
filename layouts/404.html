@@ -1,0 +1,7 @@
+{{- /* Shown for addresses that don't exist (most hosts serve /404.html automatically). */ -}}
+{{ define "main" }}
+<div class="container not-found">
+  <h1>NOT FOUND</h1>
+  <img src="{{ "images/not_found.jpg" | relURL }}" alt="Not found">
+</div>
+{{ end }}

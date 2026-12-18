@@ -1,0 +1,266 @@
+# Industrial Music Electronics website
+
+The source for [industrialmusicelectronics.com](http://www.industrialmusicelectronics.com/):
+products, news, dealers, about and contact pages, plus every product image,
+manual and firmware file.
+
+It is a **static site** built with [Hugo](https://gohugo.io/). You edit plain
+text files in this folder, Hugo turns them into a folder of finished web pages
+(`public/`), and that folder is uploaded to a web host. There is no database,
+server program, admin login or upload form. To change the site, you change
+the files and publish again.
+
+> This replaces an older setup (a Rails API and Postgres database on Heroku,
+> an Ember app, and files on Amazon S3). How the content was moved over is
+> described in [docs/MIGRATION.md](docs/MIGRATION.md).
+
+---
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Commands](#commands)
+- [How the files are organized](#how-the-files-are-organized)
+- [Adding or editing a product](#adding-or-editing-a-product)
+- [Adding a news post](#adding-a-news-post)
+- [Editing About, Contact, Dealers and the menu](#editing-about-contact-dealers-and-the-menu)
+- [Changing the look](#changing-the-look)
+- [Publishing](#publishing)
+- [Troubleshooting](#troubleshooting)
+
+---
+
+## Quick start
+
+You need **Hugo 0.172 or newer** and `make` (built into macOS and Linux).
+
+1. Install Hugo.
+   - macOS: `brew install hugo`
+   - Windows, Linux or other: see <https://gohugo.io/installation/>
+2. Get this repository and open the folder in a terminal:
+   ```sh
+   git clone git@github.com:the83/ime-static.git
+   cd ime-static
+   ```
+3. Start the preview:
+   ```sh
+   make serve
+   ```
+4. Open <http://localhost:1313> in a browser. While `make serve` runs, every
+   change you save shows up in the browser right away. Press `Ctrl+C` in the
+   terminal to stop it.
+
+## Commands
+
+Run these from the top folder of the repository. `make` on its own lists them.
+
+| Command | What it does |
+|---|---|
+| `make serve` | Preview the site at <http://localhost:1313>; reloads as you edit. |
+| `make new-product NAME="Hertz Donut Mark IV"` | Create a folder and starter file for a new product. |
+| `make new-post TITLE="Firmware 2.0 released"` | Create a folder and starter file for a news post dated today. |
+| `make build` | Build the finished site into `public/`. This is what gets published. |
+| `make check` | Build, then check every page for broken links and missing images. Run before publishing. |
+| `make clean` | Delete `public/` and Hugo's cache. |
+| `make setup` | Check that Hugo is installed and new enough. |
+
+`make check` needs `python3` (included with macOS).
+
+## How the files are organized
+
+```
+content/                 ← the words and files on the site (this is where most edits happen)
+  _index.md                homepage (its layout is in layouts/home.html)
+  about.md                 About page
+  contact.md               Contact page
+  dealers.md               Dealers page
+  products/
+    kermit-mark-iii/       one folder per product…
+      index.md               …its text and settings
+      kermitmk3_.png         …its pictures
+      kermitmk3manual_1.pdf  …its manuals
+      kermitmk3fw15.zip      …its firmware
+  news/
+    2025-11-04-store-update/   one folder per news post, named by date
+      index.md
+static/                  ← files copied to the site exactly as they are
+  images/                  homepage slideshow, "not found" picture, contact photo, default product picture
+  css/site.css             the site's colors and styles (safe to edit)
+  css/vendor/              Bootstrap stylesheet (don't edit)
+  js/site.js               picks the random Featured Products on the homepage
+  js/vendor/               jQuery, Tether and Bootstrap scripts (don't edit)
+layouts/                 ← HTML templates that decide how pages look (see comments in each file)
+archetypes/              ← starter files used by make new-product / make new-post
+hugo.toml                ← site settings: address, title, navigation menu
+scripts/                 ← link checker, and the one-time export from the old database
+archive/                 ← old data kept for reference; NOT published (see docs/MIGRATION.md)
+docs/                    ← hosting and migration notes
+public/                  ← built site (created by make build; not stored in git)
+```
+
+The address of each page comes from its folder name. For example,
+`content/products/kermit-mark-iii/` becomes `/products/kermit-mark-iii/`.
+
+### About the text format
+
+Each `index.md` file has two parts:
+
+1. **Front matter**: the settings between the two `---` lines at the top,
+   written as `name: value`, in a format called YAML. Text values go in
+   "double quotes", and lists are lines starting with `- `. Indentation matters.
+   Use spaces, not tabs.
+2. **Body**: everything after the second `---`, written in
+   [Markdown](https://www.markdownguide.org/basic-syntax/). Leave a blank line
+   between paragraphs, use `**bold**` for bold, and `[link text](https://example.com)`
+   for links. HTML works too.
+
+Products and posts moved over from the old site have their text in HTML,
+inside a `<div class="legacy-html">…</div>`, because that's how the old
+database stored it. When editing those, keep the text inside the `<div>`, and
+don't leave blank lines inside it: a blank line ends the HTML and the rest is
+read as Markdown, which can change how it looks. Line breaks are `<br />`. If
+you'd rather, you can rewrite a migrated page in plain Markdown: delete the
+`<div>` lines and the `<br />` tags, and separate paragraphs with blank lines.
+
+## Adding or editing a product
+
+1. Create the product:
+   ```sh
+   make new-product NAME="Hertz Donut Mark IV"
+   ```
+   This creates `content/products/hertz-donut-mark-iv/index.md`.
+2. Copy the product's pictures, manuals and firmware files into that folder.
+   Keep file names simple: no spaces, nothing but letters, numbers, `-`, `_`
+   and `.`.
+3. Open `index.md` and fill it in. A complete example:
+
+   ```yaml
+   ---
+   title: "Hertz Donut Mark IV"          # product name, shown as the page heading
+   model_number: "IME9791-4"             # shown as "MODEL IME9791-4"
+   tagline: "3-operator FM oscillator"   # one line under the picture on the Products page
+   date: 2027-03-01T12:00:00-08:00       # Products page lists newest first by this date
+
+   images:                               # pictures in this folder, in order;
+     - "donut4-front.jpg"                #   the first is used on the Products page;
+     - "donut4-side.jpg"                 #   two or more make a slideshow
+
+   manuals:                              # Manual tab: "name" is the link text,
+     - name: "Hertz Donut Mark IV manual"  #   "file" is the file in this folder
+       file: "donut4-manual.pdf"
+
+   firmware:                             # Firmware tab, same format.
+     - name: "Firmware v1.0"             #   Use  firmware: []  for none.
+       file: "donut4-fw-v1.0.zip"
+
+   specs: |-                             # Specs tab. Markdown or HTML.
+     - Three operators                   #   Keep every line indented by two spaces.
+     - 1V/octave tracking
+   ---
+
+   The Description tab: as many paragraphs of Markdown as you like.
+   ```
+
+4. Run `make serve` and look at the product at
+   <http://localhost:1313/products/>.
+
+**To add a firmware update to an existing product**, copy the new file into
+the product's folder and add it to the `firmware:` list (put it first if it
+should be listed first). You can delete the old file and its two lines, or
+keep them so older versions stay downloadable.
+
+**To remove a product**, delete its folder.
+
+If `index.md` names a file that isn't in the folder, `make serve` and
+`make build` stop with an error that names the file. That way a broken
+download link can't be published.
+
+**File sizes:** GitHub won't accept a single file over 100 MB, and warns above
+50 MB. All the current files are under 3 MB. If something bigger ever needs
+publishing (a long video, say), host it elsewhere and link to it.
+
+## Adding a news post
+
+1. Create the post:
+   ```sh
+   make new-post TITLE="Kermit firmware 2.0 released"
+   ```
+   This creates `content/news/<today's date>-kermit-firmware-2-0-released/index.md`.
+2. Write the post below the second `---`, in Markdown.
+3. To show a picture above the post, copy it into the post's folder and list it:
+   ```yaml
+   images:
+     - "kermit-fw2.jpg"
+   ```
+4. Check it with `make serve`. Posts appear newest first on both the homepage
+   and the News page.
+
+To link from a post to a product, use the product's address:
+`[Kermit Mark III](/products/kermit-mark-iii/)`. To link to a firmware file,
+use `[download](/products/kermit-mark-iii/kermitmk3fw15.zip)`.
+
+## Editing About, Contact, Dealers and the menu
+
+- **About, Contact, Dealers**: edit `content/about.md`, `content/contact.md`
+  and `content/dealers.md`. Region headings on the Dealers page are lines
+  starting with `#####`; each dealer is a line like
+  `- [Shop name (City)](https://shop.example.com)`.
+- **A new plain page** (e.g. "Warranty"): create `content/warranty.md` with a
+  `title:` in its front matter, and add it to the menu.
+- **Navigation menu**: the `[menus]` section of `hugo.toml`. Each item has a
+  name, a page (`pageRef`) or outside address (`url`), and a `weight` (lower
+  numbers appear further left).
+- **Homepage slideshow**: the pictures are in `static/images/`. The list of
+  pictures is in `layouts/home.html`.
+- **Number of Featured Products** on the homepage: `featuredProducts` in
+  `hugo.toml`. A different random set is shown on each visit.
+
+## Changing the look
+
+- Colors, spacing and fonts: `static/css/site.css`. The main colors are named
+  at the top of the file.
+- Page structure (what appears where): the HTML templates in `layouts/`.
+  - `baseof.html`: the frame around every page (head, menu, footer)
+  - `home.html`: the homepage
+  - `products/section.html` and `products/page.html`: the Products page and each product
+  - `news/section.html` and `news/page.html`: the News page and each post
+  - `page.html`: About, Contact, Dealers
+  - `404.html`: the "not found" page
+  - `_partials/`: pieces used on several pages (menu, footer, product tile, news card, slideshow)
+
+  The templates use Hugo's template language; see
+  <https://gohugo.io/templates/introduction/>.
+
+The site uses an early version of the Bootstrap CSS framework (4.0.0-alpha.2,
+the same as the old site), which is where class names like `col-md-6` and
+`pull-sm-right` come from. Its documentation is archived at
+<https://v4-alpha.getbootstrap.com/>.
+
+## Publishing
+
+`make build` creates `public/`, a folder of plain files that any static web
+host can serve. Hosting isn't set up yet; [docs/HOSTING.md](docs/HOSTING.md)
+compares the options and has step-by-step instructions.
+
+Before each publish:
+
+```sh
+make check
+```
+
+## Troubleshooting
+
+- **`hugo: command not found`**: Hugo isn't installed. See [Quick start](#quick-start).
+- **"Hugo … is too old"**: run `brew upgrade hugo`, or download a newer
+  release from <https://github.com/gohugoio/hugo/releases>.
+- **`ERROR … is listed in the front matter but is not in the product's folder`**:
+  a file named in `images:`, `manuals:` or `firmware:` is missing, or its name
+  is spelled differently (capital letters count).
+- **`ERROR … failed to unmarshal YAML`**: the front matter has a formatting
+  mistake. Check for a missing closing quote, a tab instead of spaces, or a
+  line in a list that isn't indented like its neighbors.
+- **A change doesn't show up in the preview**: stop `make serve` with
+  `Ctrl+C`, run `make clean`, and start it again.
+- **Page looks broken after editing old (HTML) text**: you probably left a
+  blank line inside the `<div class="legacy-html">` block. See
+  [About the text format](#about-the-text-format).

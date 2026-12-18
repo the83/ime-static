@@ -1,0 +1,18 @@
+{{- /* The News page: every post, newest first. */ -}}
+{{ define "main" }}
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12">
+      {{ partial "breadcrumbs.html" . }}
+    </div>
+  </div>
+
+  <div class="row flex-items-xs-center">
+    <div class="m-x-auto col-xs-12">
+      {{- range .Pages.ByDate.Reverse }}
+        {{ partial "post-card.html" . }}
+      {{- end }}
+    </div>
+  </div>
+</div>
+{{ end }}
