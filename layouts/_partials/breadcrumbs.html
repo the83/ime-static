@@ -5,7 +5,7 @@
 */ -}}
 <ol class="breadcrumb">
   <li class="breadcrumb-item">
-    <a href="{{ "/" | relURL }}">Home</a>
+    <a href="{{ site.Home.RelPermalink }}">Home</a>
   </li>
   {{- if and .IsPage .Parent (not .Parent.IsHome) }}
   <li class="breadcrumb-item">

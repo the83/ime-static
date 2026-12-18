@@ -7,9 +7,14 @@ file it points at exists in public/. Links to other websites are not checked.
 
 Exits with status 1 and lists the problems if anything is broken.
 
-Usage:  python3 scripts/check_links.py [public-dir]
+Usage:  python3 scripts/check_links.py [public-dir] [--base-path /sub-folder]
+
+--base-path is for a site built to live in a sub-folder of its domain, such
+as https://the83.github.io/ime-static/ (base path /ime-static). Links must
+then start with that sub-folder.
 """
 
+import argparse
 import re
 import sys
 import urllib.parse
@@ -29,14 +34,20 @@ def target_exists(public, url):
 
 
 def main():
-    public = Path(sys.argv[1] if len(sys.argv) > 1 else "public").resolve()
+    ap = argparse.ArgumentParser(description="Check the built site for broken internal links.")
+    ap.add_argument("public", nargs="?", default="public", help="built site folder (default: public)")
+    ap.add_argument("--base-path", default="", help="sub-folder the site is published under, e.g. /ime-static")
+    args = ap.parse_args()
+    public = Path(args.public).resolve()
+    site_base = "/" + args.base_path.strip("/") if args.base_path.strip("/") else ""
     if not public.is_dir():
         sys.exit(f"{public} does not exist: run `make build` first.")
 
     pages = sorted(public.rglob("*.html"))
     broken, checked = [], 0
     for page in pages:
-        base = "/" + str(page.parent.relative_to(public)).strip(".") + "/"
+        rel_dir = str(page.parent.relative_to(public)).strip(".")
+        base = site_base + "/" + (rel_dir + "/" if rel_dir else "")
         for groups in ATTR.findall(page.read_text(errors="replace")):
             url = next((g for g in groups if g), "")
             parts = urllib.parse.urlsplit(url)
@@ -46,7 +57,10 @@ def main():
                 continue
             absolute = urllib.parse.urljoin(base, parts.path)
             checked += 1
-            if not target_exists(public, absolute):
+            if site_base and not (absolute + "/").startswith(site_base + "/"):
+                broken.append(f"{page.relative_to(public)}: {url} (outside {site_base}/)")
+                continue
+            if not target_exists(public, absolute[len(site_base):] or "/"):
                 broken.append(f"{page.relative_to(public)}: {url}")
 
     print(f"Checked {checked} internal links on {len(pages)} pages.")

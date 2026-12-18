@@ -6,7 +6,7 @@
 {{- $page := . -}}
 <div class="container top-nav">
   <nav class="navbar navbar-static-top navbar-light">
-    <a class="navbar-brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <a class="navbar-brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
 
     <ul class="nav navbar-nav hidden-sm-down">
       {{- range site.Menus.main }}
@@ -35,7 +35,7 @@
     <div id="collapsing-navbar" class="collapse">
       <ul class="nav navbar-nav">
         <li{{ if .IsHome }} class="active"{{ end }}>
-          <a href="{{ "/" | relURL }}">Home</a>
+          <a href="{{ site.Home.RelPermalink }}">Home</a>
         </li>
         {{- range site.Menus.main }}
         <li{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} class="active"{{ end }}>

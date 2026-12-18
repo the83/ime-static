@@ -1,0 +1,68 @@
+# Builds the site with Hugo and publishes it to GitHub Pages on every push
+# to main. See "GitHub Pages" in docs/HOSTING.md.
+#
+# The site's address comes from GitHub's Pages settings, not hugo.toml:
+#   - with no custom domain: https://the83.github.io/ime-static/
+#   - once a custom domain is set in Settings → Pages, that domain.
+# So nothing here needs changing when the domain is switched over.
+
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows running it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one publish at a time; a newer push waits for the current one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Keep in step with HUGO_MIN_VERSION in the Makefile.
+  HUGO_VERSION: 0.172.4
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install Hugo
+        run: |
+          curl -sSL -o "${{ runner.temp }}/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+          hugo version
+
+      - name: Get the Pages address
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build the site
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Check for broken links
+        run: python3 scripts/check_links.py public --base-path "${{ steps.pages.outputs.base_path }}"
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,7 +1,7 @@
 ---
 title: "Contact"
 # Picture shown on the right. The file is in static/images/.
-image: "/images/contact.jpg"
+image: "images/contact.jpg"
 ---
 
 ##### Sales

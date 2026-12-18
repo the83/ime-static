@@ -1,7 +1,8 @@
 # Hosting
 
-Hosting isn't set up yet. This page explains how the old site is hosted,
-compares a few options for the new one, and gives the steps for each.
+The site is published with **GitHub Pages** (option 1 below). The domain
+hasn't been switched over yet. This page also explains how the old site is
+hosted, and the other options, in case hosting ever needs to move.
 
 Every option publishes the same thing: the `public/` folder that `make build`
 creates. The whole site is about 30 MB of plain files, well within every free
@@ -38,33 +39,43 @@ app.
 All of these are free for a site this size, give you HTTPS, and can
 publish automatically whenever changes are pushed to GitHub.
 
-### 1. GitHub Pages: recommended if the repository can be public
+### 1. GitHub Pages: in use
 
-The repository is already on GitHub. A small workflow file builds the site
-with Hugo on each push to `main` and publishes it.
+The repository is public, so GitHub Pages is free. The workflow
+`.github/workflows/github-pages.yml` builds the site with Hugo on every push
+to `main`, checks it for broken links, and publishes it. You can watch it run,
+or start it by hand, in the repository's **Actions** tab.
 
-- Cost: free for **public** repositories. This repository is currently
-  **private**, and GitHub Pages for private repositories needs a paid GitHub
-  plan (Pro, Team or Enterprise).
 - Limits: 1 GB site, 100 MB per file, about 100 GB of traffic a month.
+- The workflow takes the site's address from GitHub's Pages settings, so it
+  works at the preview address now and at the real domain later, with no
+  changes to the files.
 
-Steps:
-1. Copy `docs/examples/github-pages.yml` to `.github/workflows/github-pages.yml`
-   and push it to `main`.
-2. On GitHub, open the repository's **Settings → Pages** and set **Source** to
+One-time setup:
+1. On GitHub, open the repository's **Settings → Pages** and set **Source** to
    **GitHub Actions**.
-3. Wait for the workflow to finish (the **Actions** tab). The site appears at
-   `https://the83.github.io/ime-static/`. Because the site's settings say its
-   address is `www.industrialmusicelectronics.com`, use the custom domain
-   (next step) rather than this preview address.
-4. In **Settings → Pages → Custom domain**, enter
-   `www.industrialmusicelectronics.com`. Then, in DreamHost, change the `www`
-   CNAME record to `the83.github.io`. Tick **Enforce HTTPS** once GitHub offers it.
+2. In the **Actions** tab, open the latest **Publish to GitHub Pages** run and
+   click **Re-run all jobs**. (Runs before step 1 fail at the publish step.)
+3. When it finishes, the site is at `https://the83.github.io/ime-static/`.
+
+Switching the domain over (coordinate with IME, who control the DNS):
+1. In DreamHost, change the `www` CNAME record for
+   `industrialmusicelectronics.com` from the S3 address to `the83.github.io`.
+2. In **Settings → Pages → Custom domain**, enter
+   `www.industrialmusicelectronics.com` and save. **Do this at the same time
+   as step 1, not before:** once a custom domain is set, the github.io address
+   redirects to it, and until DNS changes, the domain still shows the old site.
+3. Re-run the workflow (as above), so the site is rebuilt with the new address.
+4. Tick **Enforce HTTPS** once GitHub offers it (this can take up to a day).
 5. Optional: to make `industrialmusicelectronics.com` (without `www`) work,
    add the four GitHub Pages `A` records for the bare domain in DreamHost (listed at
    <https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site>).
 
-### 2. Cloudflare Pages: recommended if the repository stays private
+To stop publishing to GitHub Pages (for example, if moving to another host),
+delete `.github/workflows/github-pages.yml` and turn Pages off in
+**Settings → Pages**.
+
+### 2. Cloudflare Pages
 
 Connects to the GitHub repository (public or private) and builds the site
 with Hugo on every push.

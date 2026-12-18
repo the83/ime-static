@@ -95,6 +95,7 @@ hugo.toml                ← site settings: address, title, navigation menu
 scripts/                 ← link checker, and the one-time export from the old database
 archive/                 ← old data kept for reference; NOT published (see docs/MIGRATION.md)
 docs/                    ← hosting and migration notes
+.github/workflows/       ← the automatic publishing to GitHub Pages
 public/                  ← built site (created by make build; not stored in git)
 ```
 
@@ -238,15 +239,25 @@ the same as the old site), which is where class names like `col-md-6` and
 
 ## Publishing
 
-`make build` creates `public/`, a folder of plain files that any static web
-host can serve. Hosting isn't set up yet; [docs/HOSTING.md](docs/HOSTING.md)
-compares the options and has step-by-step instructions.
+**Pushing to the `main` branch on GitHub publishes the site.** A GitHub
+Actions workflow (`.github/workflows/github-pages.yml`) builds it, checks
+for broken links, and publishes it to GitHub Pages, usually within a couple
+of minutes. You can follow each run in the repository's **Actions** tab. If
+a run fails (for example, because of a missing file), the live site stays as
+it was. Open the failed run to see the error.
 
-Before each publish:
+So the usual routine is:
 
 ```sh
-make check
+make check                     # build and check locally first
+git add -A
+git commit -m "Add Kermit firmware 1.6"
+git push                       # publishes
 ```
+
+Until the domain is switched over, the site is at
+<https://the83.github.io/ime-static/>. Setup details, switching the domain,
+and other hosting options are in [docs/HOSTING.md](docs/HOSTING.md).
 
 ## Troubleshooting
 
