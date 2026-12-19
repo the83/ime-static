@@ -1,12 +1,11 @@
 # Hosting
 
-The site is published with **GitHub Pages** (option 1 below). The domain
-hasn't been switched over yet. This page also explains how the old site is
-hosted, and the other options, in case hosting ever needs to move.
+The site is published with **GitHub Pages**. The domain hasn't been switched
+over yet. This page explains how publishing works, how to switch the domain,
+and how the old site is hosted.
 
-Every option publishes the same thing: the `public/` folder that `make build`
-creates. The whole site is about 30 MB of plain files, well within every free
-plan below.
+What gets published is the `public/` folder that `make build` creates: about
+30 MB of plain files.
 
 ## Act soon: the old site will stop working
 
@@ -34,24 +33,20 @@ app.
 - **API and database:** the Heroku app `industrialmusicelectronics`, which
   is scheduled for deletion. Nothing on the new site needs it.
 
-## Options
-
-All of these are free for a site this size, give you HTTPS, and can
-publish automatically whenever changes are pushed to GitHub.
-
-### 1. GitHub Pages: in use
+## GitHub Pages
 
 The repository is public, so GitHub Pages is free. The workflow
 `.github/workflows/github-pages.yml` builds the site with Hugo on every push
-to `main`, checks it for broken links, and publishes it. You can watch it run,
-or start it by hand, in the repository's **Actions** tab.
+to `main`, checks it for broken links and missing search tags, and publishes
+it. You can watch it run, or start it by hand, in the repository's
+**Actions** tab.
 
 - Limits: 1 GB site, 100 MB per file, about 100 GB of traffic a month.
 - The workflow takes the site's address from GitHub's Pages settings, so it
   works at the preview address now and at the real domain later, with no
   changes to the files.
 
-One-time setup:
+One-time setup (already done):
 1. On GitHub, open the repository's **Settings → Pages** and set **Source** to
    **GitHub Actions**.
 2. In the **Actions** tab, open the latest **Publish to GitHub Pages** run and
@@ -76,71 +71,22 @@ Switching the domain over (coordinate with IME, who control the DNS):
    the new addresses quickly. Until the domain switch, `robots.txt` isn't at
    the root of a domain, so search engines won't find the sitemap on their own.
 
-To stop publishing to GitHub Pages (for example, if moving to another host),
-delete `.github/workflows/github-pages.yml` and turn Pages off in
-**Settings → Pages**.
-
-### 2. Cloudflare Pages
-
-Connects to the GitHub repository (public or private) and builds the site
-with Hugo on every push.
-
-- Cost: free, including private repositories.
-- Limits: 25 MB per file (the largest file here is 3 MB), 20,000 files,
-  500 builds a month.
-
-Steps:
-1. Create a free Cloudflare account. In **Workers & Pages → Create → Pages →
-   Connect to Git**, pick `the83/ime-static`.
-2. Build settings:
-   - Framework preset: **Hugo**
-   - Build command: `hugo --gc --minify`
-   - Output directory: `public`
-   - Environment variable: `HUGO_VERSION` = `0.172.4` (or newer)
-3. Deploy. The site appears at `https://<project>.pages.dev`.
-4. Under **Custom domains**, add `www.industrialmusicelectronics.com` and
-   follow the instructions to change the `www` CNAME record in DreamHost.
-
-### 3. Netlify
-
-Much like Cloudflare Pages. Free plan: 100 GB of traffic and 300 build
-minutes a month, private repositories allowed. Use build command
-`hugo --gc --minify`, publish directory `public`, and environment variable
-`HUGO_VERSION` = `0.172.4`.
-
-### 4. Keep using the existing S3 bucket
-
-Upload the built site into the same bucket the old Ember app uses. DNS
-doesn't change, so this is the smallest change, but the site stays on plain
-`http://` and publishing is a manual step.
-
-1. Install the AWS command-line tool (`brew install awscli`) and set it up with
-   credentials that can write to the `www.industrialmusicelectronics.com`
-   bucket (`aws configure`).
-2. Build and upload:
-   ```sh
-   make check
-   aws s3 sync public/ s3://www.industrialmusicelectronics.com/ --delete
-   ```
-   `--delete` removes files in the bucket that aren't in `public/`, which
-   includes the old Ember app. Make a copy of the bucket first if you want one.
-3. In the S3 console, under the bucket's **Properties → Static website
-   hosting**, set the error document to `404.html`.
+To stop publishing to GitHub Pages, delete
+`.github/workflows/github-pages.yml` and turn Pages off in **Settings → Pages**.
 
 ## Old addresses keep working
 
 The old site's addresses used database numbers, such as `/products/24` and
 `/news/70`. The new site has a small redirect page at each of those
 addresses that sends visitors on to the new one (e.g.
-`/products/kermit-mark-iii/`). This works on every host above with no extra
-setup.
+`/products/kermit-mark-iii/`). This needs no extra setup.
 
 ## Previewing on a different address
 
 The site's address is set in `hugo.toml` (`baseURL`). Redirect pages and a
-few links use the full address. To publish a test copy somewhere else, build
-with that address:
+few links use the full address. To build a copy for a different address, pass
+that address:
 
 ```sh
-make build BASE_URL=https://example.pages.dev/
+make build BASE_URL=https://test.example.com/
 ```

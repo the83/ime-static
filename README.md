@@ -318,8 +318,8 @@ git push                       # publishes
 ```
 
 Until the domain is switched over, the site is at
-<https://the83.github.io/ime-static/>. Setup details, switching the domain,
-and other hosting options are in [docs/HOSTING.md](docs/HOSTING.md).
+<https://the83.github.io/ime-static/>. Setup details and how to switch the
+domain are in [docs/HOSTING.md](docs/HOSTING.md).
 
 ## Troubleshooting
 
