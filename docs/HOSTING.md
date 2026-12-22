@@ -1,78 +1,84 @@
 # Hosting
 
-The site is published with **GitHub Pages**. The domain hasn't been switched
-over yet. This page explains how publishing works, how to switch the domain,
-and how the old site is hosted.
+The site is live at **<https://www.industrialmusicelectronics.com/>**,
+published with **GitHub Pages**. Pushing to `main` publishes it (see
+"Publishing" in the [README](../README.md)).
 
 What gets published is the `public/` folder that `make build` creates: about
 30 MB of plain files.
 
-## Act soon: the old site will stop working
+## How it's set up (as of December 2026)
 
-The old website is an Ember app served from Amazon S3, and it loads all of
-its products and news from the Rails API on Heroku. **Once the Heroku app is
-deleted, the old site will load but show no products or news.** The
-product images, manuals and firmware are still on S3 (in the `ime-assets`
-bucket) and will keep working for as long as that bucket exists, but nothing
-on the old site will link to them.
+- **GitHub Pages:** the repository is public, so Pages is free. The workflow
+  `.github/workflows/github-pages.yml` builds the site with Hugo on every push
+  to `main`, checks it for broken links and missing search tags, and publishes
+  it. You can watch it run, or start it by hand, in the repository's
+  **Actions** tab. If a run fails, the live site stays as it was.
+  - Limits: 1 GB site, 100 MB per file, about 100 GB of traffic a month.
+  - In **Settings → Pages**: **Source** is **GitHub Actions**, **Custom
+    domain** is `www.industrialmusicelectronics.com`, and **Enforce HTTPS** is
+    ticked.
+- **Domain and DNS:** IME controls `industrialmusicelectronics.com`. Its DNS
+  is at DreamHost (`ns1.dreamhost.com`), so records are changed in the
+  DreamHost control panel. The records for the site:
 
-So the new site should be published before, or soon after, Heroku removes the
-app.
+  | Name | Type | Value |
+  | --- | --- | --- |
+  | `www.industrialmusicelectronics.com` | CNAME | `the83.github.io` |
+  | `industrialmusicelectronics.com` | A | `185.199.108.153` |
+  | `industrialmusicelectronics.com` | A | `185.199.109.153` |
+  | `industrialmusicelectronics.com` | A | `185.199.110.153` |
+  | `industrialmusicelectronics.com` | A | `185.199.111.153` |
 
-## How the old site is hosted (as of December 2026)
+  The `A` addresses are GitHub's, listed at
+  <https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site>.
+- **HTTPS:** GitHub issues and renews the certificate (from Let's Encrypt)
+  by itself. It covers both `www.industrialmusicelectronics.com` and
+  `industrialmusicelectronics.com`.
+- **Redirects:** GitHub sends `http://` to `https://`, the bare domain to
+  `www`, and the old preview address (`https://the83.github.io/ime-static/`)
+  to `www`.
 
-- **Domain and DNS:** `industrialmusicelectronics.com` uses DreamHost's name
-  servers (`ns1.dreamhost.com`), so DNS records are changed in the DreamHost
-  control panel.
-- **Website:** `www.industrialmusicelectronics.com` is a CNAME pointing at
-  an S3 website bucket:
-  `www.industrialmusicelectronics.com.s3-website-us-west-2.amazonaws.com`.
-  It's served over plain `http://` only; S3 website hosting has no HTTPS.
-- **Files:** the S3 bucket `ime-assets`. Everything the site used is now in
-  this repository, so the bucket is only needed until the new site is live.
-- **API and database:** the Heroku app `industrialmusicelectronics`, which
-  is scheduled for deletion. Nothing on the new site needs it.
+The workflow takes the site's address from the custom domain in GitHub's
+Pages settings, not from `hugo.toml`. If the custom domain changes, re-run
+the workflow so every link and redirect uses the new address.
 
-## GitHub Pages
+## If you change the custom domain
 
-The repository is public, so GitHub Pages is free. The workflow
-`.github/workflows/github-pages.yml` builds the site with Hugo on every push
-to `main`, checks it for broken links and missing search tags, and publishes
-it. You can watch it run, or start it by hand, in the repository's
-**Actions** tab.
+These are lessons from the switch-over in December 2026:
 
-- Limits: 1 GB site, 100 MB per file, about 100 GB of traffic a month.
-- The workflow takes the site's address from GitHub's Pages settings, so it
-  works at the preview address now and at the real domain later, with no
-  changes to the files.
-
-One-time setup (already done):
-1. On GitHub, open the repository's **Settings → Pages** and set **Source** to
-   **GitHub Actions**.
-2. In the **Actions** tab, open the latest **Publish to GitHub Pages** run and
-   click **Re-run all jobs**. (Runs before step 1 fail at the publish step.)
-3. When it finishes, the site is at `https://the83.github.io/ime-static/`.
-
-Switching the domain over (coordinate with IME, who control the DNS):
-1. In DreamHost, change the `www` CNAME record for
-   `industrialmusicelectronics.com` from the S3 address to `the83.github.io`.
-2. In **Settings → Pages → Custom domain**, enter
-   `www.industrialmusicelectronics.com` and save. **Do this at the same time
-   as step 1, not before:** once a custom domain is set, the github.io address
-   redirects to it, and until DNS changes, the domain still shows the old site.
-3. Re-run the workflow (as above), so the site is rebuilt with the new address.
-4. Tick **Enforce HTTPS** once GitHub offers it (this can take up to a day).
-5. Optional: to make `industrialmusicelectronics.com` (without `www`) work,
-   add the four GitHub Pages `A` records for the bare domain in DreamHost (listed at
-   <https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site>).
-6. Optional but recommended: add the site to
-   [Google Search Console](https://search.google.com/search-console) and submit
-   `https://www.industrialmusicelectronics.com/sitemap.xml`, so Google picks up
-   the new addresses quickly. Until the domain switch, `robots.txt` isn't at
-   the root of a domain, so search engines won't find the sitemap on their own.
+- **Enter `www.industrialmusicelectronics.com`, not the bare domain.** GitHub
+  sends every visitor to whatever is entered here. Entering the bare domain
+  before it had DNS records took the whole site offline until `www` was
+  entered again.
+- **Set the domain and change the DNS at the same time.** As soon as a custom
+  domain is saved, the github.io address redirects to it, so the domain must
+  already point at GitHub.
+- **Re-run the workflow afterwards** (Actions tab → latest **Publish to GitHub
+  Pages** run → **Re-run all jobs**). Until then, the site is built for the
+  old address and its links and pictures break.
+- **A yellow "improperly configured" warning about the bare domain is not an
+  error** when `www` is the custom domain. It only means the bare domain
+  doesn't point at GitHub. With the `A` records above it goes away.
+- **The certificate lags behind DNS.** After a DNS change, GitHub can take a
+  while to issue a certificate that covers the new name. Until it does, that
+  name shows a certificate warning in the browser. **Settings → Pages** shows
+  "TLS certificate is being provisioned" while it works on it. If nothing
+  happens for a day, click **Remove**, enter
+  `www.industrialmusicelectronics.com` again, save, and re-tick **Enforce
+  HTTPS** when it's offered.
 
 To stop publishing to GitHub Pages, delete
 `.github/workflows/github-pages.yml` and turn Pages off in **Settings → Pages**.
+
+## Search engines
+
+The site has a sitemap at
+<https://www.industrialmusicelectronics.com/sitemap.xml>, and `robots.txt`
+points to it. To get new pages indexed faster and see how the site does in
+search, add the site to
+[Google Search Console](https://search.google.com/search-console) (and Bing
+Webmaster Tools, if you like) and submit that sitemap address.
 
 ## Old addresses keep working
 
@@ -80,6 +86,24 @@ The old site's addresses used database numbers, such as `/products/24` and
 `/news/70`. The new site has a small redirect page at each of those
 addresses that sends visitors on to the new one (e.g.
 `/products/kermit-mark-iii/`). This needs no extra setup.
+
+## The old hosting (no longer used)
+
+Before December 2026, the site was an Ember app that loaded its products and
+news from a Rails API. None of this is needed by the new site:
+
+- **Website:** the S3 website bucket
+  `www.industrialmusicelectronics.com` (`us-west-2`), which the `www` CNAME
+  used to point at. Plain `http://` only.
+- **Files:** the S3 bucket `ime-assets`, which held the images, manuals and
+  firmware. Everything in it that the site used is now in this repository
+  (see [MIGRATION.md](MIGRATION.md)).
+- **API and database:** the Heroku app `industrialmusicelectronics`,
+  scheduled for deletion by Heroku. A backup of its database was taken before
+  the migration.
+
+The two S3 buckets can be deleted whenever IME is ready to stop paying for
+them. Download a copy first if you want one.
 
 ## Previewing on a different address
 

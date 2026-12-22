@@ -1,12 +1,12 @@
 # Industrial Music Electronics website
 
-The source for [industrialmusicelectronics.com](http://www.industrialmusicelectronics.com/):
+The source for [industrialmusicelectronics.com](https://www.industrialmusicelectronics.com/):
 products, news, dealers, about and contact pages, plus every product image,
 manual and firmware file.
 
 It is a **static site** built with [Hugo](https://gohugo.io/). You edit plain
 text files in this folder, Hugo turns them into a folder of finished web pages
-(`public/`), and that folder is uploaded to a web host. There is no database,
+(`public/`), and GitHub Pages publishes that folder. There is no database,
 server program, admin login or upload form. To change the site, you change
 the files and publish again.
 
@@ -248,9 +248,8 @@ product or post:
 
 The site also gets a **sitemap** (`/sitemap.xml`, every page with the date
 it last changed) and a `robots.txt` that points search engines to it. Both
-are built automatically; `robots.txt` comes from `layouts/robots.txt`. Once
-the domain is switched over, submitting
-`https://www.industrialmusicelectronics.com/sitemap.xml` in
+are built automatically; `robots.txt` comes from `layouts/robots.txt`.
+Submitting `https://www.industrialmusicelectronics.com/sitemap.xml` in
 [Google Search Console](https://search.google.com/search-console) (and Bing
 Webmaster Tools, if you like) gets new pages indexed faster and shows how the
 site is doing in search.
@@ -303,8 +302,8 @@ the same as the old site), which is where class names like `col-md-6` and
 
 **Pushing to the `main` branch on GitHub publishes the site.** A GitHub
 Actions workflow (`.github/workflows/github-pages.yml`) builds it, checks
-for broken links and missing search tags, and publishes it to GitHub Pages, usually within a couple
-of minutes. You can follow each run in the repository's **Actions** tab. If
+for broken links and missing search tags, and publishes it to GitHub Pages,
+usually within a couple of minutes. You can follow each run in the repository's **Actions** tab. If
 a run fails (for example, because of a missing file), the live site stays as
 it was. Open the failed run to see the error.
 
@@ -317,9 +316,9 @@ git commit -m "Add Kermit firmware 1.6"
 git push                       # publishes
 ```
 
-Until the domain is switched over, the site is at
-<https://the83.github.io/ime-static/>. Setup details and how to switch the
-domain are in [docs/HOSTING.md](docs/HOSTING.md).
+The site is live at <https://www.industrialmusicelectronics.com/>. How the
+hosting, domain and HTTPS are set up, and what to watch out for if the
+domain settings ever change, is in [docs/HOSTING.md](docs/HOSTING.md).
 
 ## Troubleshooting
 
